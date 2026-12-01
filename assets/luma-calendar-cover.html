@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Luma CALENDAR cover for "Learning Professionals Community (by JLX)".
+
+     Luma crops the calendar cover to exactly 3.5:1 (measured on luma.com/jlx:
+     1008x288 CSS px, served at 1250x357) and rounds the container by 16px.
+     The calendar AVATAR overlays the cover's lower LEFT: at 1008px wide it sits
+     40px from the left edge, 240px from the top, 96px square. In this 2100px
+     canvas that is x 83-283, y 500-600, so nothing goes in the bottom-left.
+     The JLX lockup therefore sits bottom-RIGHT, which is clear at every width.
+
+     Render: chrome --headless --screenshot --window-size=2100,600 -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:2100px; height:600px; background:#10201F; overflow:hidden;
+         font-family:'Inter',sans-serif; position:relative; }
+  .glow { position:absolute; inset:0;
+    background:
+      radial-gradient(1200px 900px at 88% -20%, rgba(15,111,104,0.52), transparent 64%),
+      radial-gradient(900px 700px at -4% 120%, rgba(201,138,46,0.18), transparent 66%); }
+  .pad { position:absolute; inset:0; padding:0 84px; }
+  /* Centred a little above the midline, so the block reads as one piece and the
+     bottom band stays free for Luma's avatar overlay and the JLX lockup. */
+  /* Left edge is set to 84px so the headline lines up with the avatar overlay,
+     which sits 40px in on a 1008px-wide render (40 * 2100/1008 = 83). */
+  .lede { position:absolute; left:84px; right:84px; top:45%;
+          transform:translateY(-50%); }
+  h1 { font-family:'Source Serif 4',Georgia,serif; font-weight:600; font-size:104px;
+       line-height:1.02; letter-spacing:-0.028em; color:#FFFFFF; white-space:nowrap; }
+  .sub { font-size:35px; font-weight:400; color:#AFC3C0; margin-top:22px; letter-spacing:-0.004em; }
+  .foot { position:absolute; right:84px; bottom:62px; }
+  /* The JLX logo is the real artwork, placed clear of the avatar overlay. */
+  .jlx { display:flex; align-items:center; gap:0; }
+  .jlx img { height:82px; width:auto; display:block; }
+</style></head>
+<body>
+  <div class="glow"></div>
+  <div class="pad">
+      <div class="lede">
+        <div>
+          <h1>Learning Professionals Community</h1>
+          <div class="sub">A cross-sector community. Free to join, and it stays free.</div>
+        </div>
+      </div>
+    <div class="foot">
+      <div class="jlx"><img src="jlx-logo-light.png" alt="Jackrabbit LX"></div>
+    </div>
+  </div>
+</body></html>
