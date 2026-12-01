@@ -738,7 +738,10 @@
     Object.keys(map).forEach(function (k) {
       var v = map[k];
       if (v !== null && v !== undefined && String(v).trim() !== '') {
-        fields.push({ objectTypeId: '0-1', name: k, value: String(v).trim() });
+        /* Keys are contact properties unless prefixed with an object type, e.g. '0-2/name'
+           is the company record's name (how the proposal form's Organization field is built). */
+        var parts = k.indexOf('/') > -1 ? k.split('/') : ['0-1', k];
+        fields.push({ objectTypeId: parts[0], name: parts[1], value: String(v).trim() });
       }
     });
     var context = { pageUri: location.href, pageName: document.title };
@@ -828,7 +831,7 @@
       lastname: d.get('lastname'),
       email: d.get('email'),
       jobtitle: d.get('jobtitle'),
-      company: d.get('org'),
+      '0-2/name': d.get('org'),
       website: d.get('links'),
       lpc_speaker_bio: d.get('bio'),
       lpc_speaker_sectors: d.getAll('sectors').join(';'),
