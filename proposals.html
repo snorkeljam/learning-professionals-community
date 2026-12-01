@@ -846,14 +846,13 @@
     else { otherInput.focus(); }
   });
 
-  function proposalMap(d) {
+  /* Everything except Organization and the LinkedIn link, which move between variants below. */
+  function proposalBase(d) {
     return {
       firstname: d.get('firstname'),
       lastname: d.get('lastname'),
       email: d.get('email'),
       jobtitle: d.get('jobtitle'),
-      '0-2/name': d.get('org'),
-      website: d.get('links'),
       lpc_speaker_bio: d.get('bio'),
       lpc_speaker_sectors: d.getAll('sectors').join(';'),
       lpc_speaker_sector_other: d.get('other'),
@@ -866,16 +865,32 @@
     };
   }
 
-  /* If the LinkedIn box is what HubSpot refuses, send the proposal anyway with the link
-     moved into the notes, so nothing the person typed is lost. */
+  /* HubSpot answers 400 for any field that is not on the form as built, and Organization can
+     legitimately be built two ways: on the contact ('company') or on the company record
+     ('0-2/name'). Rather than hard-code one and break whenever the form is rebuilt, try both,
+     then fall back to sending no Organization at all. The LinkedIn link gets the same
+     treatment, moving into the notes if HubSpot will not take it as a field, so nothing the
+     person typed is ever lost to a 400. */
   function proposalVariants(d) {
-    var full = proposalMap(d);
-    if (!full.website) return [full];
-    var noLink = {};
-    Object.keys(full).forEach(function (k) { if (k !== 'website') noLink[k] = full[k]; });
-    noLink.lpc_session_notes = [full.lpc_session_notes, 'LinkedIn: ' + full.website]
-      .filter(function (x) { return x && String(x).trim(); }).join('\n\n');
-    return [full, noLink];
+    var org = String(d.get('org') || '').trim();
+    var link = String(d.get('links') || '').trim();
+    var orgKeys = org ? ['company', '0-2/name', null] : [null];
+    var out = [];
+    orgKeys.forEach(function (key) {
+      [true, false].forEach(function (asField) {
+        if (asField && !link) return;
+        var m = proposalBase(d);
+        if (key) m[key] = org;
+        if (asField) {
+          m.website = link;
+        } else if (link) {
+          m.lpc_session_notes = [m.lpc_session_notes, 'LinkedIn: ' + link]
+            .filter(function (x) { return x && String(x).trim(); }).join('\n\n');
+        }
+        out.push(m);
+      });
+    });
+    return out;
   }
 
   function showSummary(d) {
