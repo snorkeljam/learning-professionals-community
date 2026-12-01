@@ -365,6 +365,7 @@
     </nav>
   </div>
 </header>
+<script src="assets/nav.js" defer></script>
 
 <main>
 
@@ -846,6 +847,76 @@
     else { otherInput.focus(); }
   });
 
+  /* ---------------- Draft saving ----------------
+     This form is about nine screens long on a phone and asks for 450 words across three
+     answers. Losing the tab halfway through used to mean losing all of it. Everything is
+     kept in this browser as they type and cleared once the proposal is actually in.
+     localStorage is per browser and never reaches us, so a private window or blocked site
+     data just means no draft; every access is wrapped because it can throw outright. */
+  var DRAFT_KEY = 'lpc-proposal-draft-v1';
+
+  function draftFields() {
+    return form.querySelectorAll('input[name], textarea[name], input[id="avail"]');
+  }
+
+  function saveDraft() {
+    var data = { text: {}, checks: {}, radios: {} };
+    Array.prototype.forEach.call(draftFields(), function (el) {
+      var key = el.name || el.id;
+      if (!key) return;
+      if (el.type === 'checkbox') { data.checks[key + '::' + (el.value || 'on')] = el.checked; }
+      else if (el.type === 'radio') { if (el.checked) data.radios[key] = el.value; }
+      else { data.text[key] = el.value; }
+    });
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  }
+
+  function restoreDraft() {
+    var raw;
+    try { raw = localStorage.getItem(DRAFT_KEY); } catch (e) { return false; }
+    if (!raw) return false;
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { clearDraft(); return false; }
+    if (!data || typeof data !== 'object') { clearDraft(); return false; }
+    var touched = false;
+    Array.prototype.forEach.call(draftFields(), function (el) {
+      var key = el.name || el.id;
+      if (!key) return;
+      if (el.type === 'checkbox') {
+        var ck = (data.checks || {})[key + '::' + (el.value || 'on')];
+        if (ck) { el.checked = true; touched = true; }
+      } else if (el.type === 'radio') {
+        if ((data.radios || {})[key] === el.value) { el.checked = true; touched = true; }
+      } else {
+        var v = (data.text || {})[key];
+        if (v) { el.value = v; touched = true; }
+      }
+    });
+    return touched;
+  }
+
+  if (restoreDraft()) {
+    /* Match the revealed state to what came back, without firing the change handler:
+       that one focuses the box, which would yank the page around on load. */
+    otherWrap.hidden = !other.checked;
+    form.querySelectorAll('[data-max] textarea').forEach(function (ta) {
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    var restored = document.createElement('p');
+    restored.className = 'hint';
+    restored.setAttribute('role', 'status');
+    restored.style.margin = '0 0 18px';
+    restored.textContent = 'We brought back what you had already typed on this device.';
+    form.insertBefore(restored, form.firstChild);
+  }
+
+  form.addEventListener('input', saveDraft);
+  form.addEventListener('change', saveDraft);
+
   /* Everything except Organization and the LinkedIn link, which move between variants below. */
   function proposalBase(d) {
     return {
@@ -941,6 +1012,7 @@
     btn.textContent = 'Sending...';
     send(PROPOSAL_URL, proposalVariants(d))
       .then(function () {
+        clearDraft();
         done.querySelector('h2').textContent = 'Thanks, Your Proposal Is In';
         done.querySelector('p').textContent = "Got it! We'll read it and write back to the email you gave us.";
         showSummary(d);

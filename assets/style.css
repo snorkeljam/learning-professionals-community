@@ -47,6 +47,10 @@ a { color: var(--teal); }
 
 /* ---------- Masthead ---------- */
 
+/* The masthead is sticky, so anything jumped to by anchor has to clear it or it
+   lands underneath. */
+[id] { scroll-margin-top: 88px; }
+
 .masthead {
   position: sticky;
   top: 0;
@@ -234,6 +238,58 @@ h3 { font-size: 20px; letter-spacing: -0.015em; }
   .foot-grid { grid-template-columns: 1fr; gap: 28px; }
 }
 
-@media (max-width: 420px) {
-  .site-nav a:not(.nav-cta) { display: none; }
+/* ---------- Mobile menu ---------- */
+
+.nav-toggle { display: none; }
+
+/* The panel is built by nav.js on every page width, so it has to be hidden outside the
+   phone breakpoint too, not only inside it. */
+.site-menu { display: none; }
+
+@media (max-width: 620px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 6px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-toggle:hover { background: var(--surface); color: var(--teal-deep); }
+  .nav-toggle svg { width: 20px; height: 20px; display: block; }
+  .nav-toggle .icon-close { display: none; }
+  .nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+  .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+  /* Only hide the inline links once nav.js has run. Without JavaScript they wrap
+     onto two rows instead of disappearing. */
+  .js-nav .site-nav a:not(.nav-cta) { display: none; }
+
+  .site-menu[data-open] {
+    display: block;
+    border-top: 1px solid var(--line);
+  }
+  .site-menu a {
+    display: block;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-menu a:last-child { border-bottom: 0; }
+  .site-menu a.current { color: var(--teal-deep); font-weight: 600; }
+  .site-menu a:active { background: var(--surface); }
+
+  /* Two lines, not three. "Learning Professionals" then "Community". */
+  .wordmark-text { font-size: 14px; max-width: 24ch; }
+  .masthead-inner { gap: 10px; }
 }
