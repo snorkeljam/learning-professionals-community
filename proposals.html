@@ -547,14 +547,11 @@
               <label class="chip"><input type="checkbox" name="sectors" value="Customer education" id="s-ce"><span>Customer education</span></label>
               <label class="chip"><input type="checkbox" name="sectors" value="Association management" id="s-assoc"><span>Association management</span></label>
               <label class="chip"><input type="checkbox" name="sectors" value="Consulting" id="s-cons"><span>Consulting</span></label>
-              <label class="chip"><input type="checkbox" name="sectors" value="Healthcare and medical education" id="s-health"><span>Healthcare and medical education</span></label>
-              <label class="chip"><input type="checkbox" name="sectors" value="Nonprofit and philanthropy" id="s-np"><span>Nonprofit and philanthropy</span></label>
-              <label class="chip"><input type="checkbox" name="sectors" value="Government and public sector" id="s-gov"><span>Government and public sector</span></label>
               <label class="chip"><input type="checkbox" name="sectors" value="Other" id="s-other"><span>Other</span></label>
             </div>
           </div>
           <div class="field" id="other-wrap" hidden>
-            <label for="other">Tell us the other sector</label>
+            <label for="other">Tell us the other sector <span class="req">*</span></label>
             <input type="text" id="other" name="other">
           </div>
         </fieldset>
@@ -842,7 +839,12 @@
 
   var other = document.getElementById('s-other');
   var otherWrap = document.getElementById('other-wrap');
-  other.addEventListener('change', function () { otherWrap.hidden = !other.checked; });
+  var otherInput = document.getElementById('other');
+  other.addEventListener('change', function () {
+    otherWrap.hidden = !other.checked;
+    if (!other.checked) { otherInput.value = ''; setErr(otherWrap, ''); }
+    else { otherInput.focus(); }
+  });
 
   function proposalMap(d) {
     return {
@@ -912,6 +914,9 @@
         form.querySelector('input[name=format]:checked') ? '' : 'Choose a format.');
       fail(form.querySelector('[data-group="avail"]'),
         document.getElementById('avail').checked ? '' : 'Please confirm the date works for you.');
+      if (other.checked) {
+        fail(otherWrap, otherInput.value.trim() ? '' : 'Please name the sector.');
+      }
     };
     if (!validate(form, okExtra)) return;
     var d = new FormData(form);
@@ -1024,7 +1029,7 @@
     set('org', 'Example Health System');
     set('links', 'https://example.org/jordan');
     set('bio', 'Jordan Rivera leads clinical education for a regional health system and spent eight years before that designing online courses at a public university. Jordan works on how new nurses build judgment at the bedside.');
-    ['s-health', 's-he'].forEach(function (id) { document.getElementById(id).checked = true; });
+    ['s-corp', 's-he'].forEach(function (id) { document.getElementById(id).checked = true; });
     document.getElementById('f-work').checked = true;
     set('talk', 'The Bedside Still Teaches: Simulation and the Judgment It Cannot Give');
     set('abstract', 'Our nurse residency now uses AI patient simulations, and new nurses get far more practice reps than they used to. But the moments that build clinical judgment still happen with a preceptor at the bedside. This workshop walks through what we kept, what we changed, and how we decide which learning goes to the machine and which stays with people. Everyone leaves with the decision grid we use.');
