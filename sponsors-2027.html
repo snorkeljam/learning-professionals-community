@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sponsor the June 11 Gathering · Learning Professionals Community</title>
+<meta name="description" content="Sponsorship packages for the Learning Professionals Community's first in-person gathering, Friday, June 11, 2027, in New York City.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* Same event look as proposals.html: dark hero, amber accent. */
+  .sp-hero {
+    background:
+      radial-gradient(900px 520px at 80% -22%, rgba(15,111,104,0.46), transparent 62%),
+      radial-gradient(700px 420px at -6% 112%, rgba(201,138,46,0.17), transparent 64%),
+      var(--ink);
+    color: #E4EDEB;
+    padding: 76px 0 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-split { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 56px; align-items: start; }
+  .sp-eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 16px;
+  }
+  .sp-hero h1 { font-size: clamp(38px, 5.6vw, 62px); max-width: 15ch; color: #fff; margin-bottom: 24px; }
+  .sp-hero h1 em { font-style: normal; color: var(--amber); }
+  .sp-lede { font-size: clamp(17px, 2vw, 20.5px); color: #C3D3D0; max-width: 52ch; margin-bottom: 32px; }
+  .sp-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+  .datecard { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; overflow: hidden; }
+  .dc-top { display: grid; grid-template-columns: auto 1fr; gap: 24px; padding: 26px 26px 22px; }
+  .dc-stack { text-align: center; line-height: 1; }
+  .dc-mon { display: block; font-family: var(--serif); font-size: 19px; color: var(--amber); letter-spacing: 0.01em; margin-bottom: 4px; }
+  .dc-num { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(62px, 8vw, 86px); color: #fff; letter-spacing: -0.045em; }
+  .dc-yr { display: block; font-family: var(--serif); font-size: 17px; color: #8FA5A2; margin-top: 6px; }
+  .dc-meta { display: grid; align-content: center; gap: 7px; min-width: 0; }
+  .dc-day { font-family: var(--serif); font-size: 21px; font-weight: 600; color: #fff; line-height: 1.2; }
+  .dc-city { font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--amber); line-height: 1.2; }
+  .dc-note { font-size: 14.5px; color: #8FA5A2; line-height: 1.5; }
+  .dc-foot { border-top: 1px solid rgba(255,255,255,0.13); padding: 14px 26px; font-size: 14.5px; color: #A8BCB9; }
+
+  /* Who's in the room */
+  .room-sec { background: var(--surface-alt); border-bottom: 1px solid var(--line); }
+  .room-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
+  .room-grid h2 { margin-bottom: 0; }
+  .sectors { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .sectors li {
+    border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+    padding: 7px 15px; font-size: 15px; color: var(--ink-soft);
+  }
+
+  /* Tiers */
+  .tiers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 36px; }
+  .tier {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 28px 24px; box-shadow: var(--shadow-sm);
+  }
+  .tier-lead { border-top: 3px solid var(--amber); }
+  .tier-community { background: var(--teal-wash); border-color: #C9DEDA; box-shadow: none; }
+  .tier-top { border-bottom: 1px solid var(--line-soft); padding-bottom: 16px; margin-bottom: 16px; }
+  .tier-community .tier-top { border-bottom-color: #C9DEDA; }
+  .tier h3 { font-size: 22px; margin-bottom: 6px; }
+  .price {
+    font-family: var(--serif); font-weight: 700; font-size: 38px; letter-spacing: -0.03em;
+    line-height: 1.1; color: var(--ink);
+  }
+  .price-sm { font-size: 30px; color: var(--teal-deep); }
+  .avail { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .tier ul { list-style: none; display: grid; gap: 9px; }
+  .tier li { position: relative; padding-left: 22px; font-size: 16px; color: var(--ink-soft); line-height: 1.5; }
+  .tier li::before {
+    content: ""; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--amber);
+  }
+  .tier-community li::before { background: var(--teal); }
+  .tier-note { margin-top: 16px; font-size: 14.5px; color: var(--muted); }
+
+  /* Contact */
+  .talk-sec { background: var(--surface-alt); border-top: 1px solid var(--line); }
+  .talk { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; align-items: center; }
+  .talk-actions { justify-self: end; }
+
+  @media (max-width: 900px) {
+    .hero-split { grid-template-columns: 1fr; gap: 36px; }
+    .sp-hero h1 { max-width: none; }
+  }
+  @media (max-width: 860px) {
+    .room-grid, .talk { grid-template-columns: 1fr; gap: 20px; }
+    .talk-actions { justify-self: start; }
+    .tiers { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .sp-hero { padding-top: 46px; }
+    .dc-top { gap: 18px; padding: 20px 20px 18px; }
+    .dc-foot { padding: 13px 20px; }
+    .tier { padding: 22px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.92 1.03A15 15 0 0 1 27.13 5.95L21.64 10.91A7.6 7.6 0 0 0 16.46 8.41Z" fill="#0F6F68"/>
+        <path d="M28.28 7.38A15 15 0 0 1 30.8 18.44L23.5 17.24A7.6 7.6 0 0 0 22.22 11.63Z" fill="#0F6F68"/>
+        <path d="M30.39 20.22A15 15 0 0 1 23.32 29.09L19.71 22.63A7.6 7.6 0 0 0 23.29 18.14Z" fill="#0F6F68"/>
+        <path d="M21.67 29.89A15 15 0 0 1 10.33 29.89L13.13 23.04A7.6 7.6 0 0 0 18.87 23.04Z" fill="#0F6F68"/>
+        <path d="M8.68 29.09A15 15 0 0 1 1.61 20.22L8.71 18.14A7.6 7.6 0 0 0 12.29 22.63Z" fill="#0F6F68"/>
+        <path d="M1.2 18.44A15 15 0 0 1 3.72 7.38L9.78 11.63A7.6 7.6 0 0 0 8.5 17.24Z" fill="#0F6F68"/>
+        <path d="M4.87 5.95A15 15 0 0 1 15.08 1.03L15.54 8.41A7.6 7.6 0 0 0 10.36 10.91Z" fill="#0F6F68"/>
+        <circle cx="16" cy="16" r="3.4" fill="#C2563B"/>
+      </svg>
+      <span class="wordmark-text">Learning Professionals Community</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="proposals.html">Proposals</a>
+      <a href="research.html">Research</a>
+      <a href="reading-list.html">Reading List</a>
+      <a href="index.html#join" class="nav-cta">Join</a>
+    </nav>
+  </div>
+</header>
+<script src="assets/nav.js" defer></script>
+
+<main>
+
+  <!-- ===== Hero ===== -->
+  <section class="sp-hero">
+    <div class="wrap">
+      <div class="hero-split">
+        <div>
+          <div class="sp-eyebrow">For sponsors and partners</div>
+          <h1>Back the Human Advantage in the Age of <em>AI</em></h1>
+          <p class="sp-lede">
+            The Learning Professionals Community is meeting in person for the first time. About 100
+            people who build how other people learn, from every corner of the field, in one room for
+            a day. Sponsors help us keep tickets affordable and bring the sectors together.
+          </p>
+          <div class="sp-actions">
+            <a class="btn btn-primary" href="#tiers">See the Packages</a>
+            <a class="btn btn-light" href="#talk">Talk to Us</a>
+          </div>
+        </div>
+
+        <div class="datecard">
+          <div class="dc-top">
+            <div class="dc-stack">
+              <span class="dc-mon">June</span>
+              <span class="dc-num">11</span>
+              <span class="dc-yr">2027</span>
+            </div>
+            <div class="dc-meta">
+              <div class="dc-day">Friday, all day</div>
+              <div class="dc-city">New York City</div>
+              <div class="dc-note">Manhattan or Brooklyn (we're still locking down the venue)</div>
+            </div>
+          </div>
+          <div class="dc-foot">About 100 people from every corner of the field</div>
+        </div>
+      </div>
+      <div style="height:58px"></div>
+    </div>
+  </section>
+
+  <!-- ===== Who's in the room ===== -->
+  <section class="room-sec">
+    <div class="wrap">
+      <div class="room-grid">
+        <div><h2>Who's in the Room</h2></div>
+        <div>
+          <p class="lede">
+            Learning leaders and practitioners working out what AI means for the profession, and
+            which human skills matter more because of it.
+          </p>
+          <ul class="sectors" aria-label="Sectors in the community">
+            <li>Corporate learning and development</li>
+            <li>Higher education</li>
+            <li>K-12</li>
+            <li>Consulting</li>
+            <li>Association management</li>
+            <li>Workforce development</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tiers ===== -->
+  <section id="tiers">
+    <div class="wrap">
+      <h2>Sponsorship Packages</h2>
+      <p class="lede">
+        Every package puts you in front of the whole room. Sponsors make the day possible, and the
+        program itself comes from our open call for proposals.
+      </p>
+
+      <div class="tiers">
+        <article class="tier tier-lead">
+          <div class="tier-top">
+            <h3>Presenting Sponsor</h3>
+            <div class="price">$5,000</div>
+            <div class="avail">1 available</div>
+          </div>
+          <ul>
+            <li>Named as presenting sponsor on the event page, registration emails and signage</li>
+            <li>A two-minute welcome from the stage</li>
+            <li>Your logo first in the slides between sessions</li>
+            <li>A mention in our recap to attendees after the event</li>
+            <li>Three passes</li>
+          </ul>
+        </article>
+
+        <article class="tier">
+          <div class="tier-top">
+            <h3>Partner</h3>
+            <div class="price">$2,500</div>
+            <div class="avail">3 available</div>
+          </div>
+          <ul>
+            <li>Your name on the lunch or the evening reception</li>
+            <li>Logo on the event page, slides and signage</li>
+            <li>A thank-you from the stage</li>
+            <li>An optional table at the reception</li>
+            <li>Two passes</li>
+          </ul>
+        </article>
+
+        <article class="tier">
+          <div class="tier-top">
+            <h3>Supporter</h3>
+            <div class="price">$1,000</div>
+            <div class="avail">4 available</div>
+          </div>
+          <ul>
+            <li>Logo on the event page and in the slides between sessions</li>
+            <li>One pass</li>
+          </ul>
+          <p class="tier-note">A good fit for small firms, independent consultants and nonprofits.</p>
+        </article>
+
+        <article class="tier tier-community">
+          <div class="tier-top">
+            <h3>Community Partner</h3>
+            <div class="price price-sm">No cost</div>
+            <div class="avail">For associations and networks</div>
+          </div>
+          <ul>
+            <li>Your logo in the partners row on the event page</li>
+            <li>A discount code for your members</li>
+          </ul>
+          <p class="tier-note">You share the event with your members, and we share you with ours.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="talk" class="talk-sec">
+    <div class="wrap">
+      <div class="talk">
+        <div>
+          <h2>Let's Talk</h2>
+          <p class="lede">
+            Tell us which package interests you, or what you'd like to do that isn't listed here.
+            We're glad to shape something that fits.
+          </p>
+        </div>
+        <div class="talk-actions">
+          <a class="btn btn-primary" href="mailto:james@jackrabbitlx.com?subject=Sponsoring%20the%20June%2011%20gathering">Email Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-name">Learning Professionals Community</div>
+        <p>A cross-sector community for people who build how other people learn. We're working out what AI means for the profession, in the open.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Community</h4>
+        <a href="index.html#join">Join</a>
+        <a href="index.html#events">Events</a>
+        <a href="proposals.html">Call for Proposals</a>
+        <a href="https://luma.com/jlx" target="_blank" rel="noopener">Calendar on Luma</a>
+      </div>
+      <div class="foot-col">
+        <h4>Research</h4>
+        <a href="research.html">Future Skills Report</a>
+        <a href="assets/future-skills-report.pdf">Download the PDF</a>
+        <a href="reading-list.html">Reading List</a>
+      </div>
+    </div>
+    <div class="foot-rule">
+      <div>Convened by <a href="https://jackrabbitlx.com" target="_blank" rel="noopener">Jackrabbit Learning Experience</a></div>
+      <div>&copy; 2026 · learningprofessionalscommunity.org</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
