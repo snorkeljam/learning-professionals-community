@@ -1,0 +1,29 @@
+name: Join gap report
+
+# Who filled in the join form but never arrived in Slack. Rewrites the "Join gaps" tab
+# of the Community intro outreach tracker and DMs James from the LPC Member Sync bot.
+# Script: scripts/join_gap_report.py
+
+on:
+  schedule:
+    - cron: '7 13 * * 2,4'   # Tue and Thu, 13:07 UTC (8:07am ET in winter)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print the report, write nothing, send nothing'
+        type: boolean
+        default: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet google-auth google-api-python-client
+      - name: Build the report
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: python3 scripts/join_gap_report.py
