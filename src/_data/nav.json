@@ -1,0 +1,15 @@
+{
+  "items": [
+    { "label": "Home", "href": "/" },
+    { "label": "Conference", "href": "/conference/2027/", "children": [
+      { "label": "June 2027, New York", "href": "/conference/2027/" },
+      { "label": "Call for Proposals", "href": "/proposals.html" }
+    ] },
+    { "label": "Events", "href": "/#events" },
+    { "label": "Research", "href": "/research.html", "children": [
+      { "label": "Future Skills Report", "href": "/research.html" },
+      { "label": "Reading List", "href": "/reading-list.html" }
+    ] }
+  ],
+  "cta": { "label": "Join", "href": "/#join" }
+}

@@ -1,0 +1,343 @@
+---
+title: "The Human Advantage in the Age of AI · June 2027, New York City · Learning Professionals Community"
+description: "A one-day conference for learning professionals from every sector. Friday, June 11, 2027, New York City. Hands-on workshops with about 100 people who do the work."
+permalink: /conference/2027/
+---
+{% extends "base.njk" %}
+{% block head %}
+<meta property="og:title" content="The Human Advantage in the Age of AI · Learning Professionals Community">
+<meta property="og:description" content="What if you could spend a day with about 100 learning professionals who serve learners in every sector? Friday, June 11, 2027, New York City.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://learningprofessionalscommunity.org/conference/2027/">
+<meta property="og:image" content="https://learningprofessionalscommunity.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Learning Professionals Community">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://learningprofessionalscommunity.org/assets/og-card.png">
+<style>
+  /* ---------- Hero ---------- */
+  .cf-hero { padding: 68px 0 60px; }
+  .cf-hero-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 44px; align-items: center; }
+  .cf-kicker { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--muted); margin-bottom: 18px; }
+  .cf-hero h1 { font-size: clamp(31px, 4.1vw, 46px); max-width: 21ch; margin-bottom: 22px; text-wrap: balance; }
+  .cf-sub { font-size: 18px; color: var(--ink-soft); max-width: 46ch; margin-bottom: 30px; }
+  .cf-sub strong { color: var(--ink); font-weight: 600; }
+  .cf-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .sector-figure {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 18px 14px; box-shadow: var(--shadow-sm);
+  }
+  .sector-ring { width: 100%; height: auto; display: block; }
+  .seg { transition: opacity 0.16s ease, fill 0.16s ease; }
+  .lead { fill: none; stroke: var(--line); stroke-width: 1; }
+  .lbl { font-family: var(--sans); font-size: 13px; fill: var(--ink-soft); }
+  .lead, .lbl { transition: stroke 0.16s ease, fill 0.16s ease, font-weight 0.16s ease; }
+  .sector-figure.on .seg { opacity: 0.25; }
+  .sector-figure.on .seg.hot { opacity: 1; fill: var(--clay); }
+  .sector-figure.on .lbl { fill: var(--muted); }
+  .sector-figure.on .lbl.hot { fill: var(--clay-deep); font-weight: 600; }
+  .sector-figure.on .lead.hot { stroke: var(--clay); }
+  .ring-centre-n { font-family: var(--serif); font-size: 30px; font-weight: 600; fill: var(--teal-deep); letter-spacing: -0.02em; }
+  .ring-centre-l { font-family: var(--sans); font-size: 13px; fill: var(--muted); }
+  .sector-list { display: none; list-style: none; margin: 4px 0 0; }
+  .sector-list li { display: flex; align-items: center; gap: 9px; font-size: 14.5px; color: var(--ink-soft); padding: 4px 0; }
+  .sector-list .dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+  /* ---------- Who counts: the run of questions ---------- */
+  .cf-who { background: var(--ink); color: #fff; padding: 76px 0 0; }
+  .cf-who h2 { color: #9FB4B0; font-family: var(--sans); font-weight: 600; font-size: 16px; letter-spacing: 0; margin-bottom: 26px; }
+  .cf-run {
+    font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em;
+    font-size: clamp(24px, 3.5vw, 40px); line-height: 1.3; max-width: 30ch;
+    padding-bottom: 72px;
+  }
+  .cf-run { max-width: none; }
+  .cf-run .q { color: #fff; transition: opacity 0.35s ease; }
+  .cf-run .q.alt { color: #E8C98E; }
+  .js-run .cf-run .q { opacity: 0.22; }
+  .js-run .cf-run .q.lit { opacity: 1; }
+  .cf-band { background: var(--clay); padding: 46px 0; }
+  .cf-band p {
+    font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; color: #fff;
+    font-size: clamp(28px, 4.4vw, 50px); line-height: 1.12; text-wrap: balance;
+  }
+  /* ---------- They ask, we answer ---------- */
+  .cf-qa-sec { padding: 40px 0 28px; }
+  .qa {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px;
+    padding: 44px 0; border-top: 1px solid var(--line);
+  }
+  .qa:first-child { border-top: 0; }
+  .qa h2 { font-size: clamp(25px, 3vw, 33px); margin: 0; max-width: 19ch; text-wrap: balance; }
+  .qa .a p { font-size: 18px; color: var(--ink-soft); line-height: 1.62; max-width: 56ch; }
+  .qa .a p + p { margin-top: 14px; }
+  .qa .a p.lead-in { font-family: var(--serif); font-size: 22px; line-height: 1.4; color: var(--ink); }
+  .qa ul { list-style: none; display: grid; gap: 14px; max-width: 56ch; }
+  .qa li { position: relative; padding-left: 22px; font-size: 18px; color: var(--ink-soft); line-height: 1.55; }
+  .qa li::before { content: ""; position: absolute; left: 1px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--clay); }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; max-width: 56ch; font-size: 18px; }
+  .facts dt { font-weight: 600; color: var(--ink); }
+  .facts dd { color: var(--ink-soft); }
+  .qa .more { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--teal-deep); }
+  /* ---------- Closing ---------- */
+  .cf-close { background: var(--teal-wash); border-top: 1px solid #C9DEDA; padding: 60px 0; }
+  .cf-close-grid { display: flex; gap: 28px 44px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .cf-close h2 { margin-bottom: 8px; }
+  .cf-close p { color: var(--ink-soft); max-width: 58ch; }
+  @media (max-width: 980px) {
+    .cf-hero-grid { grid-template-columns: 1fr; gap: 34px; }
+    .sector-figure { max-width: 620px; }
+  }
+  @media (max-width: 760px) {
+    .cf-hero { padding: 44px 0 44px; }
+    .cf-who { padding-top: 52px; }
+    .cf-run { padding-bottom: 52px; line-height: 1.34; }
+    .qa { grid-template-columns: 1fr; gap: 14px; padding: 34px 0; }
+    .qa h2 { max-width: none; }
+    .qa .a p, .qa li, .facts { font-size: 17px; }
+    .facts { grid-template-columns: 1fr; gap: 2px 0; }
+    .facts dd { margin-bottom: 10px; }
+  }
+  @media (max-width: 620px) {
+    .ring-labels { display: none; }
+    .sector-ring { max-width: 300px; margin: 0 auto; }
+    .sector-list { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seg, .lead, .lbl, .cf-run .q { transition: none; }
+    .js-run .cf-run .q { opacity: 1; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "The Human Advantage in the Age of AI: Learning Professionals Community Conference",
+  "description": "A one-day, in-person conference for learning professionals from every sector: hands-on workshops with about 100 people who do the work.",
+  "startDate": "2027-06-11T09:00:00-04:00",
+  "endDate": "2027-06-11T16:00:00-04:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "Place",
+    "name": "New York City (venue to be announced)",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+    }
+  },
+  "image": [
+    "https://learningprofessionalscommunity.org/assets/og-card.png"
+  ],
+  "url": "https://learningprofessionalscommunity.org/conference/2027/",
+  "organizer": {
+    "@type": "Organization",
+    "name": "Learning Professionals Community",
+    "url": "https://learningprofessionalscommunity.org/"
+  }
+}
+</script>
+{% endblock %}
+{% block body %}
+<main>
+
+  <section class="cf-hero">
+    <div class="wrap">
+      <div class="cf-hero-grid">
+        <div>
+          <p class="cf-kicker">The Human Advantage in the Age of AI</p>
+          <h1>What if you could spend a day with about 100 learning professionals who serve learners in every sector?</h1>
+          <p class="cf-sub">A one-day conference for learning professionals. <strong>Friday, June 11, 2027, New York City.</strong></p>
+          <div class="cf-actions">
+            <a class="btn btn-primary" href="/proposals.html#interest">Keep me posted</a>
+            <a class="btn btn-ghost" href="/proposals.html#propose">Propose a session</a>
+          </div>
+        </div>
+        <figure class="sector-figure">
+          <svg class="sector-ring" viewBox="-18 0 596 320" role="img"
+             aria-label="A ring of seven equal segments, one for each sector these learning professionals work in">
+          <g class="ring-segs">
+        <path class="seg" data-i="0" fill="#A1CFC6" d="M260.77 65.95A96 96 0 0 1 338.14 83.61L313.91 115.44A56 56 0 0 0 268.78 105.14Z"><title>Corporate learning</title></path>
+        <path class="seg" data-i="1" fill="#7CBAAF" d="M341.54 86.32A96 96 0 0 1 375.98 157.82L335.99 158.73A56 56 0 0 0 315.9 117.02Z"><title>Higher education</title></path>
+        <path class="seg" data-i="2" fill="#55A699" d="M375.98 162.18A96 96 0 0 1 341.54 233.68L315.9 202.98A56 56 0 0 0 335.99 161.27Z"><title>K-12</title></path>
+        <path class="seg" data-i="3" fill="#2A9183" d="M338.14 236.39A96 96 0 0 1 260.77 254.05L268.78 214.86A56 56 0 0 0 313.91 204.56Z"><title>Consulting</title></path>
+        <path class="seg" data-i="4" fill="#007B6D" d="M256.52 253.08A96 96 0 0 1 194.47 203.6L230.11 185.44A56 56 0 0 0 266.3 214.3Z"><title>Association management</title></path>
+        <path class="seg" data-i="5" fill="#006659" d="M192.58 199.68A96 96 0 0 1 192.58 120.32L229.01 136.85A56 56 0 0 0 229.01 183.15Z"><title>Workforce development</title></path>
+        <path class="seg" data-i="6" fill="#005046" d="M194.47 116.4A96 96 0 0 1 256.52 66.92L266.3 105.7A56 56 0 0 0 230.11 134.56Z"><title>Customer education</title></path>
+
+          </g>
+          <g class="ring-labels">
+        <path class="lead" data-i="0" d="M302.3 62.5L304.7 51.8L396 51.8"/>
+        <path class="lead" data-i="1" d="M370.1 116.6L380 111.8L396 111.8"/>
+        <path class="lead" data-i="2" d="M370.1 203.4L380 208.2L396 208.2"/>
+        <path class="lead" data-i="3" d="M302.3 257.5L304.7 268.2L396 268.2"/>
+        <path class="lead" data-i="4" d="M217.7 238.2L210.8 246.8L164 246.8"/>
+        <path class="lead" data-i="5" d="M180 160L169 160L164 160"/>
+        <path class="lead" data-i="6" d="M217.7 81.8L210.8 73.2L164 73.2"/>
+
+        <text class="lbl" data-i="0" x="404" y="55.8" text-anchor="start">Corporate learning</text>
+        <text class="lbl" data-i="1" x="404" y="115.8" text-anchor="start">Higher education</text>
+        <text class="lbl" data-i="2" x="404" y="212.2" text-anchor="start">K-12</text>
+        <text class="lbl" data-i="3" x="404" y="272.2" text-anchor="start">Consulting</text>
+        <text class="lbl" data-i="4" x="156" y="250.8" text-anchor="end">Association management</text>
+        <text class="lbl" data-i="5" x="156" y="164" text-anchor="end">Workforce development</text>
+        <text class="lbl" data-i="6" x="156" y="77.2" text-anchor="end">Customer education</text>
+
+          </g>
+          <text class="ring-centre-n" x="280" y="156" text-anchor="middle">one</text>
+          <text class="ring-centre-l" x="280" y="178" text-anchor="middle">room</text>
+        </svg>
+          <ul class="sector-list">
+          <li data-i="0"><span class="dot" style="background:#A1CFC6"></span>Corporate learning</li>
+          <li data-i="1"><span class="dot" style="background:#7CBAAF"></span>Higher education</li>
+          <li data-i="2"><span class="dot" style="background:#55A699"></span>K-12</li>
+          <li data-i="3"><span class="dot" style="background:#2A9183"></span>Consulting</li>
+          <li data-i="4"><span class="dot" style="background:#007B6D"></span>Association management</li>
+          <li data-i="5"><span class="dot" style="background:#006659"></span>Workforce development</li>
+          <li data-i="6"><span class="dot" style="background:#005046"></span>Customer education</li>
+        </ul>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-who" id="who">
+    <div class="wrap">
+      <h2>Who counts as a learning professional?</h2>
+      <p class="cf-run" id="run"><span class="q">Do you build curriculum?</span> <span class="q alt">Do you run training?</span> <span class="q">Are you faculty?</span> <span class="q">Do you support faculty?</span> <span class="q alt">Do you design courses?</span> <span class="q">Do you lead enablement?</span> <span class="q">Do your customers rely on the courses you provide?</span> <span class="q alt">Is compliance your bailiwick?</span> <span class="q">Does your association rave about the learning you make?</span> <span class="q">Do teachers find you the week the new curriculum lands?</span> <span class="q alt">Do you run a job training program, or an apprenticeship?</span> <span class="q">Is your help center secretly a school?</span> <span class="q">Do members renew their certification through you?</span> <span class="q alt">Do clients hire you to fix the course someone else built?</span> <span class="q">Do you get people ready for work that&rsquo;s hiring right now?</span> <span class="q">Are you a team of one with six clients?</span> <span class="q alt">Has a subject matter expert ever sent you 140 slides and said &ldquo;make it engaging&rdquo;?</span></p>
+    </div>
+    <div class="cf-band">
+      <div class="wrap"><p>Now picture all of you in one room for a day.</p></div>
+    </div>
+  </section>
+
+  <section class="cf-qa-sec">
+    <div class="wrap">
+
+      <div class="qa" id="cross-sector">
+        <h2>Who&rsquo;s already solved my problem?</h2>
+        <div class="a">
+          <p class="lead-in">Somebody has. They just work somewhere you&rsquo;d never think to look.</p>
+          <p>A community college figured out something your sales enablement team needs. A customer education team cracked a problem a school district is still fighting. (It goes both ways.)</p>
+          <p>Most of us only compare notes with people who share our job title. This is the day you get to ask everybody else.</p>
+        </div>
+      </div>
+
+      <div class="qa" id="why-now">
+        <h2>Why now?</h2>
+        <div class="a">
+          <p class="lead-in">AI can draft a course in an afternoon. You&rsquo;ve probably tried it.</p>
+          <p>What it can&rsquo;t do is the hard part. Deciding what people need to learn. Noticing when the room has lost the thread. Telling a leader that the course they asked for won&rsquo;t fix the problem.</p>
+          <p>That work is still ours, and most of us are figuring it out alone, between meetings. So let&rsquo;s figure it out together for a day.</p>
+        </div>
+      </div>
+
+      <div class="qa" id="together">
+        <h2>What will we do together?</h2>
+        <div class="a">
+          <ul>
+            <li>Roll up our sleeves in hands-on workshops, led by people who do this work, on problems you have right now.</li>
+            <li>Trade notes with people from sectors you never get to talk to.</li>
+            <li>Put AI to work on real tasks, and be honest about where it helps and where it falls flat.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa" id="in-person">
+        <h2>Why in person?</h2>
+        <div class="a">
+          <p class="lead-in">Because that&rsquo;s what we keep hearing.</p>
+          <p>When you want to learn something you can use, and make connections that mean something (especially across sectors), a face, a handshake and a working session beat another webinar-style Google Meet.</p>
+        </div>
+      </div>
+
+      <div class="qa" id="budget">
+        <h2>Can I use my professional development budget?</h2>
+        <div class="a">
+          <p class="lead-in">Yes.</p>
+          <p>It&rsquo;s a one-day professional development conference, which is what that budget is for.</p>
+        </div>
+      </div>
+
+      <div class="qa" id="details">
+        <h2>When and where?</h2>
+        <div class="a">
+          <dl class="facts">
+            <dt>When</dt><dd>Friday, June 11, 2027, all day.</dd>
+            <dt>Where</dt><dd>New York City, in Manhattan or Brooklyn. Venue to be announced.</dd>
+            <dt>Who</dt><dd>About 100 learning professionals from across sectors.</dd>
+            <dt>Cost</dt><dd>To be announced.</dd>
+            <dt>Registration</dt><dd>Not open yet. Choose <a href="/proposals.html#interest">Keep me posted</a> and we&rsquo;ll tell you first.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="qa" id="lead">
+        <h2>Can I lead a session?</h2>
+        <div class="a">
+          <p class="lead-in">Yes, please.</p>
+          <p>We&rsquo;re looking for hands-on workshops that start from a sector you know well, are honest about what AI takes on and what still depends on people, and that someone from a different field could use the next day.</p>
+          <a class="more" href="/proposals.html">Read the call for proposals</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cf-close">
+    <div class="wrap">
+      <div class="cf-close-grid">
+        <div>
+          <h2>Friday, June 11, 2027. New York City.</h2>
+          <p>Convened by the Learning Professionals Community (more than <span data-member-count>220</span> people who build how other people learn) and Jackrabbit Learning Experience.</p>
+        </div>
+        <div class="cf-actions">
+          <a class="btn btn-primary" href="/proposals.html#interest">Keep me posted</a>
+          <a class="btn btn-ghost" href="/proposals.html#propose">Propose a session</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+{% block foot %}
+<script>
+/* Sector ring hover, same behaviour as the homepage. */
+(function () {
+  var fig = document.querySelector('.sector-figure');
+  if (!fig) return;
+  var parts = Array.prototype.slice.call(fig.querySelectorAll('[data-i]'));
+  function show(i) {
+    fig.classList.toggle('on', i !== null);
+    parts.forEach(function (el) { el.classList.toggle('hot', i !== null && +el.dataset.i === i); });
+  }
+  parts.forEach(function (el) { el.addEventListener('mouseenter', function () { show(+el.dataset.i); }); });
+  fig.addEventListener('mouseleave', function () { show(null); });
+})();
+
+/* The questions light up one after another as the block scrolls through the window.
+   Without JavaScript, or with reduced motion, they are all simply visible. */
+(function () {
+  var run = document.getElementById('run');
+  if (!run || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var qs = Array.prototype.slice.call(run.querySelectorAll('.q'));
+  var lit = 0, ticking = false;
+  document.documentElement.classList.add('js-run');
+  function update() {
+    ticking = false;
+    var r = run.getBoundingClientRect(), vh = window.innerHeight;
+    var start = vh * 0.85, end = vh * 0.3;
+    var p = (start - r.top) / (start - end + r.height * 0.55);
+    var n = Math.max(lit, Math.min(qs.length, Math.ceil(Math.max(0, p) * qs.length)));
+    for (var i = lit; i < n; i++) qs[i].classList.add('lit');
+    lit = n;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+{% endblock %}

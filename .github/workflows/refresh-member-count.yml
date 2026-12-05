@@ -1,6 +1,7 @@
 name: Refresh member count
 
-# Rewrites the data-member-count span on index.html from Slack's live roster.
+# Rewrites src/_data/members.json from Slack's live roster, then asks the deploy
+# workflow to rebuild the site (a push made by this workflow does not trigger it).
 # Runs on GitHub's servers so it does not care whether the Mac is awake.
 # Step 2 of the loop (form-to-Slack reconciliation) is NOT here: it needs two
 # HubSpot contact properties that do not exist yet.
@@ -17,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   refresh:
@@ -78,16 +80,11 @@ jobs:
           shown = ((humans - 1) // 10) * 10
           print("will show:", shown)
 
-          path = "index.html"
+          path = "src/_data/members.json"
           with open(path, encoding="utf-8") as fh:
-              html = fh.read()
+              data = json.load(fh)
 
-          pattern = re.compile(r"(data-member-count>)\s*(\d+)\s*(</span>)")
-          match = pattern.search(html)
-          if not match:
-              sys.exit("No data-member-count span found in index.html")
-
-          current = int(match.group(2))
+          current = int(data["shown"])
           print("currently on the page:", current)
 
           out = os.environ["GITHUB_OUTPUT"]
@@ -100,7 +97,7 @@ jobs:
               sys.exit(0)
 
           with open(path, "w", encoding="utf-8") as fh:
-              fh.write(pattern.sub(r"\g<1>%d\g<3>" % shown, html, count=1))
+              fh.write('{ "shown": %d }\n' % shown)
 
           with open(out, "a") as fh:
               fh.write("changed=true\n")
@@ -114,9 +111,12 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html
+          git add src/_data/members.json
           git commit -m "Member count: ${{ steps.count.outputs.previous }} to ${{ steps.count.outputs.shown }} (${{ steps.count.outputs.humans }} active humans)"
           git push
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Summary
         if: always()

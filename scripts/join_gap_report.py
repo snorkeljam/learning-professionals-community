@@ -24,9 +24,10 @@ JAMES_SLACK_ID = "U0A304MAKQW"
 WAIT_DAYS = 7  # under this, the person is still "new", not a gap
 
 # Test submissions and JLX staff. Lowercase emails.
-EXCLUDE = {
-    "snorkeljammer@gmail.com", "psa@woodchuckinn.com", "info@jamesaltman.com",
-    "sj@asu.edu", "agarwal.abhishek17@gmail.com",
+# James's own addresses are public anyway; everyone else's live in the repo secret
+# LPC_EXCLUDE_EMAILS (comma-separated), because this repo is public.
+EXCLUDE = {"snorkeljammer@gmail.com", "info@jamesaltman.com"} | {
+    e.strip().lower() for e in os.environ.get("LPC_EXCLUDE_EMAILS", "").split(",") if e.strip()
 }
 
 DRY = os.environ.get("DRY_RUN", "false").lower() == "true"

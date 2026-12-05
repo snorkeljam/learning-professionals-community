@@ -1,16 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Sponsor the June 11 Gathering · Learning Professionals Community</title>
-<meta name="description" content="Sponsorship packages for the Learning Professionals Community's first in-person gathering, Friday, June 11, 2027, in New York City.">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+---
+title: "Sponsor the June 11 Gathering · Learning Professionals Community"
+description: "Sponsorship packages for the Learning Professionals Community's first in-person gathering, Friday, June 11, 2027, in New York City."
+permalink: /sponsors-2027.html
+noindex: true
+---
+{% extends "base.njk" %}
+{% block head %}
 <style>
   /* Sponsor page: one screen, clearly for sponsors from the first line. */
   .sp-top { background: var(--ink); color: #E4EDEB; padding: 40px 0 34px; }
@@ -24,7 +19,6 @@
   .sp-meta strong { color: #fff; font-weight: 600; }
   .sp-cta { display: grid; gap: 8px; justify-items: end; }
   .sp-cta small { font-size: 14px; color: #A8BCB9; }
-
   .sp-tiers-sec { padding: 32px 0 36px; }
   .tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .tier {
@@ -42,10 +36,8 @@
   .tier li::before { content: ""; position: absolute; left: 1px; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
   .tier-community li::before { background: var(--teal); }
   .tier-note { margin-top: auto; padding-top: 12px; font-size: 14px; color: var(--muted); }
-
   .sp-foot-note { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 15px; color: var(--muted); }
   .sp-foot-note a { color: var(--teal-deep); font-weight: 600; }
-
   @media (max-width: 1000px) { .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
     .sp-top { padding: 28px 0 26px; }
@@ -54,35 +46,8 @@
   }
   @media (max-width: 560px) { .tiers { grid-template-columns: 1fr; } }
 </style>
-</head>
-<body>
-
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="wordmark" href="index.html">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16.92 1.03A15 15 0 0 1 27.13 5.95L21.64 10.91A7.6 7.6 0 0 0 16.46 8.41Z" fill="#0F6F68"/>
-        <path d="M28.28 7.38A15 15 0 0 1 30.8 18.44L23.5 17.24A7.6 7.6 0 0 0 22.22 11.63Z" fill="#0F6F68"/>
-        <path d="M30.39 20.22A15 15 0 0 1 23.32 29.09L19.71 22.63A7.6 7.6 0 0 0 23.29 18.14Z" fill="#0F6F68"/>
-        <path d="M21.67 29.89A15 15 0 0 1 10.33 29.89L13.13 23.04A7.6 7.6 0 0 0 18.87 23.04Z" fill="#0F6F68"/>
-        <path d="M8.68 29.09A15 15 0 0 1 1.61 20.22L8.71 18.14A7.6 7.6 0 0 0 12.29 22.63Z" fill="#0F6F68"/>
-        <path d="M1.2 18.44A15 15 0 0 1 3.72 7.38L9.78 11.63A7.6 7.6 0 0 0 8.5 17.24Z" fill="#0F6F68"/>
-        <path d="M4.87 5.95A15 15 0 0 1 15.08 1.03L15.54 8.41A7.6 7.6 0 0 0 10.36 10.91Z" fill="#0F6F68"/>
-        <circle cx="16" cy="16" r="3.4" fill="#C2563B"/>
-      </svg>
-      <span class="wordmark-text">Learning Professionals Community</span>
-    </a>
-    <nav class="site-nav">
-      <a href="index.html">Home</a>
-      <a href="proposals.html">Proposals</a>
-      <a href="research.html">Research</a>
-      <a href="reading-list.html">Reading List</a>
-      <a href="index.html#join" class="nav-cta">Join</a>
-    </nav>
-  </div>
-</header>
-<script src="assets/nav.js" defer></script>
-
+{% endblock %}
+{% block body %}
 <main>
 
   <section class="sp-top">
@@ -157,34 +122,4 @@
   </section>
 
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="foot-name">Learning Professionals Community</div>
-        <p>A cross-sector community for people who build how other people learn. We're working out what AI means for the profession, in the open.</p>
-      </div>
-      <div class="foot-col">
-        <h4>Community</h4>
-        <a href="index.html#join">Join</a>
-        <a href="index.html#events">Events</a>
-        <a href="proposals.html">Call for Proposals</a>
-        <a href="https://luma.com/jlx" target="_blank" rel="noopener">Calendar on Luma</a>
-      </div>
-      <div class="foot-col">
-        <h4>Research</h4>
-        <a href="research.html">Future Skills Report</a>
-        <a href="assets/future-skills-report.pdf">Download the PDF</a>
-        <a href="reading-list.html">Reading List</a>
-      </div>
-    </div>
-    <div class="foot-rule">
-      <div>Convened by <a href="https://jackrabbitlx.com" target="_blank" rel="noopener">Jackrabbit Learning Experience</a></div>
-      <div>&copy; 2026 · learningprofessionalscommunity.org</div>
-    </div>
-  </div>
-</footer>
-
-</body>
-</html>
+{% endblock %}

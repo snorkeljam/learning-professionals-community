@@ -1,0 +1,20 @@
+---
+title: "Conference · Learning Professionals Community"
+description: "The Learning Professionals Community conference. The next one is Friday, June 11, 2027, in New York City."
+permalink: /conference/
+redirect: /conference/2027/
+noindex: true
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>{{ title }}</title>
+<link rel="canonical" href="{{ site.url }}{{ redirect }}">
+<meta http-equiv="refresh" content="0; url={{ redirect }}">
+<script>location.replace('{{ redirect }}' + location.hash);</script>
+</head>
+<body><p>The next conference is at <a href="{{ redirect }}">{{ site.url }}{{ redirect }}</a>.</p></body>
+</html>

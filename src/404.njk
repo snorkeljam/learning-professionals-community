@@ -1,0 +1,23 @@
+---
+title: "Page not found · Learning Professionals Community"
+description: "This page isn't here. Head back to the Learning Professionals Community home page."
+permalink: /404.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{% extends "base.njk" %}
+{% block body %}
+<main>
+  <section style="padding: 72px 0 88px;">
+    <div class="wrap" style="max-width: 640px;">
+      <h1 style="font-size: clamp(30px, 4vw, 42px); margin-bottom: 14px;">This page isn't here.</h1>
+      <p style="margin-bottom: 26px;">It may have moved when the site was reorganized. Try the menu above, or start from one of these.</p>
+      <p style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="/">Home</a>
+        <a class="btn btn-ghost" href="/conference/2027/">June 2027 Conference</a>
+        <a class="btn btn-ghost" href="/#join">Join the Slack</a>
+      </p>
+    </div>
+  </section>
+</main>
+{% endblock %}

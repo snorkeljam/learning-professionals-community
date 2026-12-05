@@ -6,3 +6,6 @@
 # as session context) and is mirrored to the project's Google Drive folder.
 # Same convention as Projects/Story As Database/CLAUDE.md. Do not commit it.
 CLAUDE.md
+
+node_modules/
+_site/

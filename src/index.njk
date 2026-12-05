@@ -1,10 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learning Professionals Community</title>
-<meta name="description" content="A free Slack community for learning professionals across seven sectors, working out what AI changes for the profession. Live online events and open research.">
+---
+title: "Learning Professionals Community"
+description: "A free Slack community for learning professionals across seven sectors, working out what AI changes for the profession. Live online events and open research."
+permalink: /
+---
+{% extends "base.njk" %}
+{% block head %}
 <meta property="og:title" content="Learning Professionals Community">
 <meta property="og:description" content="The learning profession has never had to change at this rate, and AI is only one of the reasons. Free, on Slack, across seven sectors.">
 <meta property="og:type" content="website">
@@ -16,11 +16,6 @@
 <meta property="og:site_name" content="Learning Professionals Community">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://learningprofessionalscommunity.org/assets/og-card.png">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
 <style>
   /* ---------- Hero ---------- */
   .hero {
@@ -56,7 +51,6 @@
     margin-bottom: 32px;
   }
   .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
-
   .stat-strip {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -82,7 +76,6 @@
     margin-top: 5px;
     line-height: 1.4;
   }
-
   /* ---------- Hero sector ring ---------- */
   .hero-grid {
     display: grid;
@@ -92,7 +85,6 @@
     margin-bottom: 44px;
   }
   .hero-copy .hero-actions { margin-bottom: 0; }
-
   .hero-assure {
     margin-top: 16px;
     font-size: 15.5px;
@@ -104,7 +96,6 @@
     line-height: 1.6;
     color: var(--muted);
   }
-
   .sector-figure {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -120,37 +111,31 @@
     margin-bottom: 6px;
   }
   .sector-ring { width: 100%; height: auto; display: block; }
-
   .seg { transition: opacity 0.16s ease, fill 0.16s ease; }
   .lead { fill: none; stroke: var(--line); stroke-width: 1; }
   .lbl { font-family: var(--sans); font-size: 13px; fill: var(--ink-soft); }
   .lead, .lbl { transition: stroke 0.16s ease, fill 0.16s ease, font-weight 0.16s ease; }
-
   .sector-figure.on .seg { opacity: 0.25; }
   .sector-figure.on .seg.hot { opacity: 1; fill: var(--clay); }
   .sector-figure.on .lbl { fill: var(--muted); }
   .sector-figure.on .lbl.hot { fill: var(--clay-deep); font-weight: 600; }
   .sector-figure.on .lead.hot { stroke: var(--clay); }
-
   .ring-centre-n {
     font-family: var(--serif); font-size: 30px; font-weight: 600;
     fill: var(--teal-deep); letter-spacing: -0.02em;
   }
   .ring-centre-l { font-family: var(--sans); font-size: 13px; fill: var(--muted); }
-
   .sector-list { display: none; list-style: none; margin: 4px 0 0; }
   .sector-list li {
     display: flex; align-items: center; gap: 9px;
     font-size: 14.5px; color: var(--ink-soft); padding: 4px 0;
   }
   .sector-list .dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
-
   .sector-figure figcaption {
     margin-top: 14px; padding-top: 14px;
     border-top: 1px solid var(--line-soft);
     font-size: 13.5px; line-height: 1.6; color: var(--muted);
   }
-
   @media (max-width: 980px) {
     .hero-grid { grid-template-columns: 1fr; gap: 34px; }
   }
@@ -162,7 +147,6 @@
   @media (prefers-reduced-motion: reduce) {
     .seg, .lead, .lbl { transition: none; }
   }
-
   /* ---------- Benefits ---------- */
   .benefits { background: var(--surface-alt); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
   .benefit-grid {
@@ -188,7 +172,6 @@
   .benefit .ico svg { width: 20px; height: 20px; stroke: var(--teal-deep); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .benefit h3 { margin-bottom: 9px; color: var(--ink); }
   .benefit p { color: var(--muted); font-size: 15.5px; line-height: 1.62; }
-
   /* ---------- Events ---------- */
   .events-head {
     display: flex;
@@ -206,7 +189,6 @@
     box-shadow: var(--shadow-sm);
   }
   .luma-frame iframe { display: block; width: 100%; height: 430px; border: 0; }
-
   .rhythm {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -230,7 +212,6 @@
   .rhythm-card p { font-size: 15px; color: var(--muted); line-height: 1.6; }
   .rhythm-card .past { font-size: 13.5px; color: var(--muted); margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--line); }
   .rhythm-card .past strong { color: var(--ink-soft); font-weight: 600; }
-
   /* ---------- Research ---------- */
   .research { background: var(--ink); color: #DCE7E5; }
   .research h2 { color: #fff; }
@@ -261,7 +242,6 @@
   .rcard p { font-size: 14.5px; color: #A8BDBA; line-height: 1.6; flex: 1; }
   .rcard .go { font-size: 14px; font-weight: 600; color: #EFE3CE; margin-top: 4px; }
   .rcard.static { cursor: default; }
-
   /* ---------- Join ---------- */
   .join { background: var(--surface-alt); border-top: 1px solid var(--line-soft); }
   .join-layout {
@@ -295,7 +275,6 @@
   }
   .form-card-head strong { font-family: var(--serif); font-size: 18px; font-weight: 600; display: block; }
   .form-card iframe { display: block; width: 100%; height: 1180px; border: 0; }
-
   @media (max-width: 900px) {
     .join-layout { grid-template-columns: 1fr; gap: 32px; }
     .research-grid { grid-template-columns: 1fr; }
@@ -308,36 +287,26 @@
     .form-card iframe { height: 1320px; }
   }
 </style>
-</head>
-<body>
-
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="wordmark" href="index.html">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16.92 1.03A15 15 0 0 1 27.13 5.95L21.64 10.91A7.6 7.6 0 0 0 16.46 8.41Z" fill="#0F6F68"/>
-        <path d="M28.28 7.38A15 15 0 0 1 30.8 18.44L23.5 17.24A7.6 7.6 0 0 0 22.22 11.63Z" fill="#0F6F68"/>
-        <path d="M30.39 20.22A15 15 0 0 1 23.32 29.09L19.71 22.63A7.6 7.6 0 0 0 23.29 18.14Z" fill="#0F6F68"/>
-        <path d="M21.67 29.89A15 15 0 0 1 10.33 29.89L13.13 23.04A7.6 7.6 0 0 0 18.87 23.04Z" fill="#0F6F68"/>
-        <path d="M8.68 29.09A15 15 0 0 1 1.61 20.22L8.71 18.14A7.6 7.6 0 0 0 12.29 22.63Z" fill="#0F6F68"/>
-        <path d="M1.2 18.44A15 15 0 0 1 3.72 7.38L9.78 11.63A7.6 7.6 0 0 0 8.5 17.24Z" fill="#0F6F68"/>
-        <path d="M4.87 5.95A15 15 0 0 1 15.08 1.03L15.54 8.41A7.6 7.6 0 0 0 10.36 10.91Z" fill="#0F6F68"/>
-        <circle cx="16" cy="16" r="3.4" fill="#C2563B"/>
-      </svg>
-      <span class="wordmark-text">Learning Professionals Community</span>
-    </a>
-    <nav class="site-nav">
-      <a href="index.html" class="current">Home</a>
-      <a href="#events">Events</a>
-      <a href="proposals.html">Proposals</a>
-      <a href="research.html">Research</a>
-      <a href="reading-list.html">Reading List</a>
-      <a href="#join" class="nav-cta">Join</a>
-    </nav>
-  </div>
-</header>
-<script src="assets/nav.js" defer></script>
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Learning Professionals Community",
+  "url": "https://learningprofessionalscommunity.org/",
+  "logo": "https://learningprofessionalscommunity.org/assets/luma-calendar-avatar.png",
+  "description": "A free, cross-sector Slack community for learning professionals in corporate learning, higher education, K-12, consulting, association management, workforce development and customer education.",
+  "sameAs": [
+    "https://luma.com/jlx"
+  ],
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "Jackrabbit Learning Experience",
+    "url": "https://jackrabbitlx.com"
+  }
+}
+</script>
+{% endblock %}
+{% block body %}
 <main>
 
   <!-- ===== Hero ===== -->
@@ -360,7 +329,7 @@
        </div>
       <figure class="sector-figure">
         <p class="sector-stat">Established December 2025. Over <span
-          data-member-count>220</span> learning professionals.</p>
+          data-member-count>{{ members.shown }}</span> learning professionals.</p>
         <p class="sector-def">A learning professional is anyone whose job is helping other
           people get good at something.</p>
         <svg class="sector-ring" viewBox="-18 0 596 320" role="img"
@@ -542,35 +511,8 @@
   </section>
 
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="foot-name">Learning Professionals Community</div>
-        <p>A cross-sector community for people who build how other people learn. We're working out what AI means for the profession, in the open.</p>
-      </div>
-      <div class="foot-col">
-        <h4>Community</h4>
-        <a href="#join">Join</a>
-        <a href="#events">Events</a>
-        <a href="proposals.html">Call for Proposals</a>
-        <a href="https://luma.com/jlx" target="_blank" rel="noopener">Calendar on Luma</a>
-      </div>
-      <div class="foot-col">
-        <h4>Research</h4>
-        <a href="research.html">Future Skills Report</a>
-        <a href="assets/future-skills-report.pdf">Download the PDF</a>
-        <a href="reading-list.html">Reading List</a>
-      </div>
-    </div>
-    <div class="foot-rule">
-      <div>Convened by <a href="https://jackrabbitlx.com" target="_blank" rel="noopener">Jackrabbit Learning Experience</a></div>
-      <div>&copy; 2026 · learningprofessionalscommunity.org</div>
-    </div>
-  </div>
-</footer>
-
+{% endblock %}
+{% block foot %}
 <script>
 (function () {
   var fig = document.querySelector('.sector-figure');
@@ -588,6 +530,4 @@
   fig.addEventListener('mouseleave', function () { show(null); });
 })();
 </script>
-
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{%- if noindex %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{%- if not noindex %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- endif %}
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+{% block head %}{% endblock %}
+</head>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="/">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.92 1.03A15 15 0 0 1 27.13 5.95L21.64 10.91A7.6 7.6 0 0 0 16.46 8.41Z" fill="#0F6F68"/>
+        <path d="M28.28 7.38A15 15 0 0 1 30.8 18.44L23.5 17.24A7.6 7.6 0 0 0 22.22 11.63Z" fill="#0F6F68"/>
+        <path d="M30.39 20.22A15 15 0 0 1 23.32 29.09L19.71 22.63A7.6 7.6 0 0 0 23.29 18.14Z" fill="#0F6F68"/>
+        <path d="M21.67 29.89A15 15 0 0 1 10.33 29.89L13.13 23.04A7.6 7.6 0 0 0 18.87 23.04Z" fill="#0F6F68"/>
+        <path d="M8.68 29.09A15 15 0 0 1 1.61 20.22L8.71 18.14A7.6 7.6 0 0 0 12.29 22.63Z" fill="#0F6F68"/>
+        <path d="M1.2 18.44A15 15 0 0 1 3.72 7.38L9.78 11.63A7.6 7.6 0 0 0 8.5 17.24Z" fill="#0F6F68"/>
+        <path d="M4.87 5.95A15 15 0 0 1 15.08 1.03L15.54 8.41A7.6 7.6 0 0 0 10.36 10.91Z" fill="#0F6F68"/>
+        <circle cx="16" cy="16" r="3.4" fill="#C2563B"/>
+      </svg>
+      <span class="wordmark-text">{{ site.name }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {%- for item in nav.items %}
+      {%- set hrefs = [item.href] %}
+      {%- for c in item.children %}{% set hrefs = (hrefs.push(c.href), hrefs) %}{% endfor %}
+      {%- set cur = page.url | isCurrent(hrefs) %}
+      {%- if item.children %}
+      <div class="nav-group">
+        <a href="{{ item.href }}" class="nav-parent{% if cur %} current{% endif %}" aria-haspopup="true">{{ item.label }}</a>
+        <div class="nav-sub">
+          {%- for c in item.children %}
+          <a href="{{ c.href }}" class="nav-child{% if c.href == page.url %} current{% endif %}"{% if c.href == page.url %} aria-current="page"{% endif %}>{{ c.label }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- else %}
+      <a href="{{ item.href }}"{% if cur %} class="current" aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endif %}
+      {%- endfor %}
+      <a href="{{ nav.cta.href }}" class="nav-cta">{{ nav.cta.label }}</a>
+    </nav>
+  </div>
+</header>
+<script src="/assets/nav.js" defer></script>
+
+{% block body %}{% endblock %}
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-name">{{ site.name }}</div>
+        <p>A cross-sector community for people who build how other people learn. We're working out what AI means for the profession, in the open.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Community</h4>
+        <a href="/#join">Join</a>
+        <a href="/#events">Events</a>
+        <a href="https://luma.com/jlx" target="_blank" rel="noopener">Calendar on Luma</a>
+      </div>
+      <div class="foot-col">
+        <h4>Conference</h4>
+        <a href="/conference/2027/">June 2027, New York</a>
+        <a href="/proposals.html">Call for Proposals</a>
+      </div>
+      <div class="foot-col">
+        <h4>Research</h4>
+        <a href="/research.html">Future Skills Report</a>
+        <a href="/assets/future-skills-report.pdf">Download the PDF</a>
+        <a href="/reading-list.html">Reading List</a>
+      </div>
+    </div>
+    <div class="foot-rule">
+      <div>Convened by <a href="https://jackrabbitlx.com" target="_blank" rel="noopener">Jackrabbit Learning Experience</a></div>
+      <div>&copy; 2026 · learningprofessionalscommunity.org</div>
+    </div>
+  </div>
+</footer>
+{% block foot %}{% endblock %}
+</body>
+</html>

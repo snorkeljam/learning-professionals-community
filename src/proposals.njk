@@ -1,10 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Call for Proposals · Learning Professionals Community</title>
-<meta name="description" content="Friday, June 11, 2027, in New York City. The Learning Professionals Community is meeting in person for the first time, and we're looking for people to run sessions.">
+---
+title: "Call for Proposals · Learning Professionals Community"
+description: "Friday, June 11, 2027, in New York City. The Learning Professionals Community is meeting in person for the first time, and we're looking for people to run sessions."
+permalink: /proposals.html
+---
+{% extends "base.njk" %}
+{% block head %}
 <meta property="og:title" content="Call for Proposals · Learning Professionals Community">
 <meta property="og:description" content="Friday, June 11, 2027, New York City. Our first time in one room, and we're looking for people to run sessions.">
 <meta property="og:type" content="website">
@@ -16,15 +16,9 @@
 <meta property="og:site_name" content="Learning Professionals Community">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://learningprofessionalscommunity.org/assets/og-proposals.png">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
 <style>
   /* Grid and flex rules below would otherwise beat the UA [hidden] rule */
   [hidden] { display: none !important; }
-
   /* ---------- Hero: the one dark page on the site, so the gathering reads as its own thing.
        Amber is the brand's fourth colour and is unused elsewhere, so it becomes the event accent. */
   .cfp-hero {
@@ -56,7 +50,6 @@
     margin-bottom: 32px;
   }
   .cfp-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-
   /* The date card. The date is the most important fact on the page, so it gets the weight. */
   .datecard {
     background: rgba(255,255,255,0.045);
@@ -99,14 +92,12 @@
     font-size: 14.5px;
     color: #A8BCB9;
   }
-
   /* ---------- Theme ---------- */
   .theme-sec { background: var(--surface-alt); border-bottom: 1px solid var(--line); }
   .theme-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
   .theme-grid h2 { margin-bottom: 0; }
   .theme-grid .body p { font-size: 17.5px; color: var(--ink-soft); max-width: 60ch; }
   .theme-grid .body p + p { margin-top: 18px; }
-
   /* The tension, drawn. Two ends that are both true, and the middle where the day happens. */
   .tension { display: grid; grid-template-columns: 1fr 1.1fr 1fr; margin-top: 40px; }
   .tension > div { padding-top: 15px; }
@@ -123,7 +114,6 @@
   .t-end.right { text-align: right; }
   .t-mid { text-align: center; }
   .t-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
-
   /* ---------- Looking for ---------- */
   .prog-note {
     margin-top: 22px;
@@ -153,7 +143,6 @@
   }
   .crit h3 { margin-bottom: 7px; font-size: 21px; }
   .crit p { font-size: 16.5px; color: var(--ink-soft); max-width: 60ch; }
-
   /* ---------- Forms ---------- */
   .form-sec { background: var(--surface-alt); border-top: 1px solid var(--line); }
   .lpc-form { max-width: var(--narrow); margin-top: 32px; display: grid; gap: 14px; }
@@ -219,7 +208,6 @@
     outline-offset: 7px;
     border-radius: 4px;
   }
-
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip input { position: absolute; opacity: 0; pointer-events: none; }
   .chip span {
@@ -240,7 +228,6 @@
     color: var(--teal-deep);
     font-weight: 500;
   }
-
   .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .opt input { position: absolute; opacity: 0; pointer-events: none; }
   .opt span {
@@ -262,10 +249,8 @@
     background: var(--teal-wash);
     box-shadow: inset 0 0 0 1px var(--teal);
   }
-
   .check { display: flex; gap: 11px; align-items: flex-start; font-size: 15.5px; cursor: pointer; }
   .check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--teal); flex: none; }
-
   .submit-row {
     display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
     border-top: 1px solid var(--line);
@@ -273,7 +258,6 @@
   }
   .submit-row button { border: 0; cursor: pointer; font-family: var(--sans); }
   .submit-row p { font-size: 14.5px; color: var(--muted); max-width: 42ch; }
-
   .draft-note {
     background: #FBF0E9;
     border: 1px solid #E9CDBF;
@@ -291,7 +275,6 @@
     padding: 7px 15px; cursor: pointer;
   }
   .draft-note button:hover { background: var(--teal-wash); }
-
   .done {
     max-width: var(--narrow);
     margin-top: 32px;
@@ -310,13 +293,11 @@
   .done dt { color: var(--muted); }
   .done dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
   .done .again { margin-top: 20px; }
-
   /* ---------- Interest ---------- */
   .interest { background: var(--paper); border-top: 1px solid var(--line); }
   .interest .lede { max-width: 58ch; }
   .interest .lpc-form { max-width: 620px; }
   .interest fieldset { border-top: 0; padding-top: 6px; }
-
   @media (max-width: 900px) {
     .hero-split { grid-template-columns: 1fr; gap: 36px; }
     .cfp-hero h1 { max-width: none; }
@@ -338,35 +319,8 @@
     .done dd { margin-bottom: 8px; }
   }
 </style>
-</head>
-<body>
-
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="wordmark" href="index.html">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16.92 1.03A15 15 0 0 1 27.13 5.95L21.64 10.91A7.6 7.6 0 0 0 16.46 8.41Z" fill="#0F6F68"/>
-        <path d="M28.28 7.38A15 15 0 0 1 30.8 18.44L23.5 17.24A7.6 7.6 0 0 0 22.22 11.63Z" fill="#0F6F68"/>
-        <path d="M30.39 20.22A15 15 0 0 1 23.32 29.09L19.71 22.63A7.6 7.6 0 0 0 23.29 18.14Z" fill="#0F6F68"/>
-        <path d="M21.67 29.89A15 15 0 0 1 10.33 29.89L13.13 23.04A7.6 7.6 0 0 0 18.87 23.04Z" fill="#0F6F68"/>
-        <path d="M8.68 29.09A15 15 0 0 1 1.61 20.22L8.71 18.14A7.6 7.6 0 0 0 12.29 22.63Z" fill="#0F6F68"/>
-        <path d="M1.2 18.44A15 15 0 0 1 3.72 7.38L9.78 11.63A7.6 7.6 0 0 0 8.5 17.24Z" fill="#0F6F68"/>
-        <path d="M4.87 5.95A15 15 0 0 1 15.08 1.03L15.54 8.41A7.6 7.6 0 0 0 10.36 10.91Z" fill="#0F6F68"/>
-        <circle cx="16" cy="16" r="3.4" fill="#C2563B"/>
-      </svg>
-      <span class="wordmark-text">Learning Professionals Community</span>
-    </a>
-    <nav class="site-nav">
-      <a href="index.html">Home</a>
-      <a href="proposals.html" class="current">Proposals</a>
-      <a href="research.html">Research</a>
-      <a href="reading-list.html">Reading List</a>
-      <a href="index.html#join" class="nav-cta">Join</a>
-    </nav>
-  </div>
-</header>
-<script src="assets/nav.js" defer></script>
-
+{% endblock %}
+{% block body %}
 <main>
 
   <!-- ===== Hero ===== -->
@@ -676,35 +630,8 @@
   </section>
 
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="foot-name">Learning Professionals Community</div>
-        <p>A cross-sector community for people who build how other people learn. We're working out what AI means for the profession, in the open.</p>
-      </div>
-      <div class="foot-col">
-        <h4>Community</h4>
-        <a href="index.html#join">Join</a>
-        <a href="index.html#events">Events</a>
-        <a href="proposals.html">Call for Proposals</a>
-        <a href="https://luma.com/jlx" target="_blank" rel="noopener">Calendar on Luma</a>
-      </div>
-      <div class="foot-col">
-        <h4>Research</h4>
-        <a href="research.html">Future Skills Report</a>
-        <a href="assets/future-skills-report.pdf">Download the PDF</a>
-        <a href="reading-list.html">Reading List</a>
-      </div>
-    </div>
-    <div class="foot-rule">
-      <div>Convened by <a href="https://jackrabbitlx.com" target="_blank" rel="noopener">Jackrabbit Learning Experience</a></div>
-      <div>&copy; 2026 · learningprofessionalscommunity.org</div>
-    </div>
-  </div>
-</footer>
-
+{% endblock %}
+{% block foot %}
 <script>
 (function () {
   /* Where submissions go.
@@ -1132,6 +1059,4 @@
   });
 })();
 </script>
-
-</body>
-</html>
+{% endblock %}

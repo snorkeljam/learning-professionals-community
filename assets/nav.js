@@ -30,6 +30,14 @@
   panel.id = 'site-menu';
   panel.setAttribute('aria-label', 'Site');
   Array.prototype.forEach.call(links, function (a) {
+    /* A dropdown parent becomes a plain label on phones; its links follow, indented. */
+    if (a.classList.contains('nav-parent')) {
+      var label = document.createElement('div');
+      label.className = 'site-menu-label';
+      label.textContent = a.textContent;
+      panel.appendChild(label);
+      return;
+    }
     panel.appendChild(a.cloneNode(true));
   });
   head.appendChild(panel);
