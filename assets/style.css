@@ -323,3 +323,14 @@ h3 { font-size: 20px; letter-spacing: -0.015em; }
   }
   .site-menu a.nav-child { padding-left: 32px; }
 }
+
+/* ---------- Analytics consent banner ---------- */
+.consent {
+  position: fixed; left: 16px; bottom: 16px; z-index: 50; max-width: 420px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(16, 32, 31, 0.16); padding: 16px 18px; font-size: 15px;
+}
+.consent p { margin-bottom: 12px; line-height: 1.5; color: var(--ink-soft); }
+.consent-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.consent .btn { padding: 8px 16px; font-size: 14px; }
+@media (max-width: 620px) { .consent { left: 10px; right: 10px; bottom: 10px; max-width: none; } }
