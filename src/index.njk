@@ -113,7 +113,7 @@ permalink: /
   .sector-ring { width: 100%; height: auto; display: block; }
   .seg { transition: opacity 0.16s ease, fill 0.16s ease; }
   .lead { fill: none; stroke: var(--line); stroke-width: 1; }
-  .lbl { font-family: var(--sans); font-size: 13px; fill: var(--ink-soft); }
+  .lbl { font-family: var(--sans); font-size: 23px; fill: var(--ink-soft); }
   .lead, .lbl { transition: stroke 0.16s ease, fill 0.16s ease, font-weight 0.16s ease; }
   .sector-figure.on .seg { opacity: 0.25; }
   .sector-figure.on .seg.hot { opacity: 1; fill: var(--clay); }
@@ -124,7 +124,7 @@ permalink: /
     font-family: var(--serif); font-size: 30px; font-weight: 600;
     fill: var(--teal-deep); letter-spacing: -0.02em;
   }
-  .ring-centre-l { font-family: var(--sans); font-size: 13px; fill: var(--muted); }
+  .ring-centre-l { font-family: var(--sans); font-size: 17px; fill: var(--muted); }
   .sector-list { display: none; list-style: none; margin: 4px 0 0; }
   .sector-list li {
     display: flex; align-items: center; gap: 9px;
@@ -353,13 +353,13 @@ permalink: /
         <path class="lead" data-i="5" d="M180 160L169 160L164 160"/>
         <path class="lead" data-i="6" d="M217.7 81.8L210.8 73.2L164 73.2"/>
 
-        <text class="lbl" data-i="0" x="404" y="55.8" text-anchor="start">Corporate learning</text>
-        <text class="lbl" data-i="1" x="404" y="115.8" text-anchor="start">Higher education</text>
-        <text class="lbl" data-i="2" x="404" y="212.2" text-anchor="start">K-12</text>
-        <text class="lbl" data-i="3" x="404" y="272.2" text-anchor="start">Consulting</text>
-        <text class="lbl" data-i="4" x="156" y="250.8" text-anchor="end">Association management</text>
-        <text class="lbl" data-i="5" x="156" y="164" text-anchor="end">Workforce development</text>
-        <text class="lbl" data-i="6" x="156" y="77.2" text-anchor="end">Customer education</text>
+        <text class="lbl" data-i="0" x="404" y="44.8" text-anchor="start"><tspan x="404">Corporate</tspan><tspan x="404" dy="25">learning</tspan></text>
+        <text class="lbl" data-i="1" x="404" y="104.8" text-anchor="start"><tspan x="404">Higher</tspan><tspan x="404" dy="25">education</tspan></text>
+        <text class="lbl" data-i="2" x="404" y="214.2" text-anchor="start">K-12</text>
+        <text class="lbl" data-i="3" x="404" y="274.2" text-anchor="start">Consulting</text>
+        <text class="lbl" data-i="4" x="156" y="239.8" text-anchor="end"><tspan x="156">Association</tspan><tspan x="156" dy="25">management</tspan></text>
+        <text class="lbl" data-i="5" x="156" y="153.0" text-anchor="end"><tspan x="156">Workforce</tspan><tspan x="156" dy="25">development</tspan></text>
+        <text class="lbl" data-i="6" x="156" y="66.2" text-anchor="end"><tspan x="156">Customer</tspan><tspan x="156" dy="25">education</tspan></text>
 
           </g>
           <text class="ring-centre-n" x="280" y="156" text-anchor="middle">one</text>
