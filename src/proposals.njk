@@ -940,6 +940,7 @@ permalink: /proposals.html
     send(PROPOSAL_URL, proposalVariants(d))
       .then(function () {
         clearDraft();
+        window.lpcTrack && window.lpcTrack('proposal_submit', { format: d.get('format') || '' });
         done.querySelector('h2').textContent = 'Thanks, Your Proposal Is In';
         done.querySelector('p').textContent = "Got it! We'll read it and write back to the email you gave us.";
         showSummary(d);
@@ -1010,6 +1011,7 @@ permalink: /proposals.html
     btn.textContent = 'Sending...';
     send(INTEREST_URL, interestVariants(d))
       .then(function () {
+        window.lpcTrack && window.lpcTrack('conference_interest', { interest: d.get('interest') || '' });
         iDone.querySelector('h2').textContent = "Thanks, You're on the List";
         iDone.querySelector('p').textContent = "You'll hear from us when there's a venue and tickets.";
         iShowDone();
