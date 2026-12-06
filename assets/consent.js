@@ -12,6 +12,18 @@
 window.lpcTrack = function () {};
 (function () {
   if (location.hostname !== 'learningprofessionalscommunity.org') return;
+
+  /* Internal visitors (JLX staff, Claude driving James's browser) are never counted.
+     Visit any page once with ?internal=on to mark this browser; ?internal=off undoes it.
+     It is per browser and per device, so each person does it once on each. */
+  try {
+    var flag = new URLSearchParams(location.search).get('internal');
+    if (flag === 'on') localStorage.setItem('lpc-internal', '1');
+    if (flag === 'off') localStorage.removeItem('lpc-internal');
+    if (flag) console.log('LPC analytics: this browser is ' +
+      (localStorage.getItem('lpc-internal') ? 'marked internal, not counted' : 'counted'));
+    if (localStorage.getItem('lpc-internal')) return;
+  } catch (e) {}
   var ID = 'G-QSFNQ90HMZ', KEY = 'lpc-analytics';
   var STRICT = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV',
     'LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
