@@ -103,16 +103,19 @@ permalink: /proposals.html
   /* Solid colour behind each label; the blends sit only in the gaps between them. */
   .tension {
     --t-green: #005046; --t-orange: #A9472E;
-    display: grid; grid-template-columns: auto minmax(40px, 1fr) auto minmax(40px, 1fr) auto;
+    /* Equal side columns keep the middle label centred whatever the side labels' lengths. */
+    display: grid; grid-template-columns: 1fr auto 1fr;
     margin-top: 40px; border-radius: var(--radius); overflow: hidden; color: #fff;
   }
-  .tension > div { padding: 22px 6px; }
-  .tension > .t-end:first-child { background: var(--t-green); padding-left: 26px; }
-  .tension > .t-end.right { background: var(--t-green); padding-right: 26px; }
-  .tension > .t-mid { background: var(--t-orange); }
+  .t-side { display: flex; }
+  .t-side > .t-blend { flex: 1; min-width: 40px; }
+  .t-end, .t-mid { padding: 22px 6px; }
+  .t-side:first-child > .t-end { background: var(--t-green); padding-left: 26px; }
+  .t-end.right { background: var(--t-green); padding-right: 26px; }
+  .t-mid { background: var(--t-orange); }
   /* The blends overlap their neighbours by a pixel so no hairline shows at fractional widths. */
-  .tension > .t-blend { padding: 0; margin: 0 -1px; background: linear-gradient(90deg, var(--t-green), var(--t-orange)); }
-  .tension > .t-blend.back { background: linear-gradient(90deg, var(--t-orange), var(--t-green)); }
+  .t-blend { margin: 0 -1px; background: linear-gradient(90deg, var(--t-green), var(--t-orange)); }
+  .t-blend.back { background: linear-gradient(90deg, var(--t-orange), var(--t-green)); }
   .t-end .t-label, .t-mid .t-label {
     font-family: var(--serif);
     font-size: 16.5px;
@@ -158,10 +161,11 @@ permalink: /proposals.html
   }
   @media (max-width: 860px) {
     .theme-grid { grid-template-columns: 1fr; gap: 20px; }
-    .tension { grid-template-columns: 1fr; grid-template-rows: auto 28px auto 28px auto; }
-    .tension > div, .tension > .t-end:first-child, .tension > .t-end.right { padding: 18px 22px; }
-    .tension > .t-blend { padding: 0; margin: -1px 0; background: linear-gradient(180deg, var(--t-green), var(--t-orange)); }
-    .tension > .t-blend.back { background: linear-gradient(180deg, var(--t-orange), var(--t-green)); }
+    .tension { grid-template-columns: 1fr; }
+    .t-side { flex-direction: column; }
+    .t-side > .t-blend { flex: none; height: 28px; margin: -1px 0; background: linear-gradient(180deg, var(--t-green), var(--t-orange)); }
+    .t-side > .t-blend.back { background: linear-gradient(180deg, var(--t-orange), var(--t-green)); }
+    .t-end, .t-mid, .t-side:first-child > .t-end, .t-end.right { padding: 18px 22px; }
     .t-end.right, .t-mid { text-align: left; }
   }
   @media (max-width: 760px) {
@@ -235,19 +239,23 @@ permalink: /proposals.html
       </div>
 
       <div class="tension" aria-label="The theme, drawn: what AI is taking on, the space in between, and what stays human">
+        <div class="t-side">
         <div class="t-end">
           <div class="t-label">What AI is taking on</div>
           <div class="t-sub">And moving fast</div>
         </div>
         <div class="t-blend" aria-hidden="true"></div>
+        </div>
         <div class="t-mid">
           <div class="t-label">The space in between</div>
           <div class="t-sub">Where the day happens</div>
         </div>
+        <div class="t-side">
         <div class="t-blend back" aria-hidden="true"></div>
         <div class="t-end right">
           <div class="t-label">What stays human</div>
           <div class="t-sub">Judgment, care, curiosity, connection</div>
+        </div>
         </div>
       </div>
     </div>
