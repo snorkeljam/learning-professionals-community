@@ -5,6 +5,7 @@ permalink: /conference/2027/
 ---
 {% extends "base.njk" %}
 {% block head %}
+<link rel="stylesheet" href="/assets/forms.css?v={{ build.v }}">
 <meta property="og:title" content="The Human Advantage in the Age of AI · Learning Professionals Community">
 <meta property="og:description" content="What if you could spend a day with about 100 learning professionals who serve learners in every sector? Friday, June 11, 2027, New York City.">
 <meta property="og:type" content="website">
@@ -43,29 +44,24 @@ permalink: /conference/2027/
   .sector-list { display: none; list-style: none; margin: 4px 0 0; }
   .sector-list li { display: flex; align-items: center; gap: 9px; font-size: 14.5px; color: var(--ink-soft); padding: 4px 0; }
   .sector-list .dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
-  /* ---------- Who counts: the run of questions ---------- */
-  .cf-who { background: var(--ink); color: #fff; padding: 76px 0 0; }
-  .cf-who h2 { color: #9FB4B0; font-family: var(--sans); font-weight: 600; font-size: 16px; letter-spacing: 0; margin-bottom: 26px; }
-  /* Three rows of questions. With JavaScript they sit on one line each and slide sideways
-     as the page scrolls (rows 1 and 3 one way, row 2 the other). Without it, or with
-     reduced motion, they simply wrap. */
-  .cf-rows { padding: 0 0 72px; overflow: hidden; }
-  /* With JavaScript the band is pinned while the rows slide, so each question stays on
-     screen long enough to read. The script sets the track height from the row lengths. */
-  .js-run .cf-who { padding-top: 0; }
-  .js-run .cf-stage {
-    position: sticky; top: var(--stick, 64px); min-height: calc(100vh - var(--stick, 64px));
-    display: flex; flex-direction: column; justify-content: center; padding-top: 24px;
-  }
+  /* ---------- Who counts: a thin ticker ---------- */
+  /* Each row drifts sideways on its own, slowly, like a news ticker. Nothing is tied to page
+     scroll, so the page scrolls straight past it. Hover pauses a row. Without JavaScript, or
+     with reduced motion, the rows stand still and wrap. */
+  .cf-who { background: var(--ink); color: #fff; padding: 18px 0 16px; }
+  .cf-who h2 { color: #9FB4B0; font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+  .cf-rows { overflow: hidden; }
   .cf-row {
-    font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em;
-    font-size: clamp(22px, 2.7vw, 34px); line-height: 1.3;
-    padding: 0 24px; margin-bottom: 12px;
+    font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em;
+    font-size: 18px; line-height: 1.5; padding: 0 24px; margin: 0;
   }
-  .cf-row .q { color: #fff; margin-right: 0.9em; }
+  .cf-row .q { color: #fff; margin-right: 1.6em; }
   .cf-row .q.alt { color: #E8C98E; }
-  .js-run .cf-row { white-space: nowrap; width: max-content; will-change: transform; }
-  .cf-band { background: var(--clay); padding: 46px 0; }
+  .js-run .cf-row { white-space: nowrap; width: max-content; padding: 0; animation: cf-tick linear infinite; }
+  .js-run .cf-row[data-dir="1"] { animation-direction: reverse; }
+  .js-run .cf-row:hover { animation-play-state: paused; }
+  @keyframes cf-tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .cf-band { background: var(--clay); padding: 40px 0; }
   .cf-band p {
     font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; color: #fff;
     font-size: clamp(28px, 4.4vw, 50px); line-height: 1.12; text-wrap: balance;
@@ -88,19 +84,21 @@ permalink: /conference/2027/
   .facts dt { font-weight: 600; color: var(--ink); }
   .facts dd { color: var(--ink-soft); }
   .qa .more { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--teal-deep); }
+  /* ---------- Keep me posted ---------- */
+  .interest { background: var(--teal-wash); border-top: 1px solid #C9DEDA; padding: 60px 0; scroll-margin-top: 72px; }
+  .interest h2 { margin-bottom: 8px; }
+  .interest .lede { color: var(--ink-soft); }
+  .interest .lpc-form legend { background: var(--teal-wash); }
+  .interest .also { margin-top: 26px; color: var(--ink-soft); }
+  .interest .also a { font-weight: 600; color: var(--teal-deep); }
   /* ---------- Closing ---------- */
-  .cf-close { background: var(--teal-wash); border-top: 1px solid #C9DEDA; padding: 60px 0; }
-  .cf-close-grid { display: flex; gap: 28px 44px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .cf-close h2 { margin-bottom: 8px; }
-  .cf-close p { color: var(--ink-soft); max-width: 58ch; }
   @media (max-width: 980px) {
     .cf-hero-grid { grid-template-columns: 1fr; gap: 34px; }
     .sector-figure { max-width: 620px; }
   }
   @media (max-width: 760px) {
     .cf-hero { padding: 44px 0 44px; }
-    .cf-who { padding-top: 52px; }
-    .cf-rows { padding-bottom: 52px; }
+    .cf-row { font-size: 16px; }
     .qa { grid-template-columns: 1fr; gap: 14px; padding: 34px 0; }
     .qa h2 { max-width: none; }
     .qa .a p, .qa li, .facts { font-size: 17px; }
@@ -159,7 +157,7 @@ permalink: /conference/2027/
           <h1>What if you could spend a day with about 100 learning professionals who serve learners in every sector?</h1>
           <p class="cf-sub">A one-day conference for learning professionals. <strong>Friday, June 11, 2027, New York City.</strong></p>
           <div class="cf-actions">
-            <a class="btn btn-primary" href="/proposals.html#interest">Keep me posted</a>
+            <a class="btn btn-primary" href="#keep-posted">Keep me posted</a>
             <a class="btn btn-ghost" href="/proposals.html#propose">Propose a session</a>
           </div>
         </div>
@@ -212,7 +210,6 @@ permalink: /conference/2027/
   </section>
 
   <section class="cf-who" id="who">
-    <div class="cf-track" id="track"><div class="cf-stage">
     <div class="wrap">
       <h2>Who counts as a learning professional?</h2>
     </div>
@@ -221,7 +218,6 @@ permalink: /conference/2027/
       <p class="cf-row" data-dir="1"><span class="q">Do your customers rely on the courses you provide?</span> <span class="q alt">Is compliance your bailiwick?</span> <span class="q">Does your association rave about the learning you make?</span> <span class="q">Do teachers find you the week the new curriculum lands?</span> <span class="q alt">Do you run a job training program, or an apprenticeship?</span> <span class="q">Is your help center secretly a school?</span></p>
       <p class="cf-row" data-dir="-1"><span class="q">Do members renew their certification through you?</span> <span class="q alt">Do clients hire you to fix the course someone else built?</span> <span class="q">Do you get people ready for work that&rsquo;s hiring right now?</span> <span class="q">Are you a team of one with six clients?</span> <span class="q alt">Has a subject matter expert ever sent you 140 slides and said &ldquo;make it engaging&rdquo;?</span></p>
     </div>
-    </div></div>
     <div class="cf-band">
       <div class="wrap"><p>Let&rsquo;s spend a day together sharing what works in our sectors.</p></div>
     </div>
@@ -283,7 +279,7 @@ permalink: /conference/2027/
             <dt>Where</dt><dd>New York City, in Manhattan or Brooklyn. Venue to be announced.</dd>
             <dt>Who</dt><dd>About 100 learning professionals from across sectors.</dd>
             <dt>Cost</dt><dd>To be announced.</dd>
-            <dt>Registration</dt><dd>Not open yet. Choose <a href="/proposals.html#interest">Keep me posted</a> and we&rsquo;ll tell you first.</dd>
+            <dt>Registration</dt><dd>Not open yet. Choose <a href="#keep-posted">Keep me posted</a> and we&rsquo;ll tell you first.</dd>
           </dl>
         </div>
       </div>
@@ -300,24 +296,75 @@ permalink: /conference/2027/
     </div>
   </section>
 
-  <section class="cf-close">
+  <section id="keep-posted" class="interest">
     <div class="wrap">
-      <div class="cf-close-grid">
-        <div>
-          <h2>Friday, June 11, 2027. New York City.</h2>
-          <p>Convened by the Learning Professionals Community (more than <span data-member-count>220</span> people who build how other people learn) and Jackrabbit Learning Experience.</p>
-        </div>
-        <div class="cf-actions">
-          <a class="btn btn-primary" href="/proposals.html#interest">Keep me posted</a>
-          <a class="btn btn-ghost" href="/proposals.html#propose">Propose a session</a>
+      <h2>Keep me posted</h2>
+      <p class="lede">
+        Friday, June 11, 2027, New York City. Leave your details and you'll be the first to know
+        when there's a venue and tickets. It takes a minute.
+      </p>
+
+      <div class="lpc-form">
+        <div class="draft-note" id="draft-note-2" role="note">
+          <span><strong>Draft preview.</strong> This form isn't connected yet either. Write to
+            <a href="mailto:james@jackrabbitlx.com">james@jackrabbitlx.com</a> and we'll add you
+            to the list by hand.</span>
         </div>
       </div>
+
+      <form class="lpc-form" id="interest-form" novalidate>
+        <fieldset>
+          <div class="row">
+            <div class="field" data-req>
+              <label for="i-firstname">First name <span class="req">*</span></label>
+              <input type="text" id="i-firstname" name="firstname" autocomplete="given-name">
+            </div>
+            <div class="field" data-req>
+              <label for="i-lastname">Last name <span class="req">*</span></label>
+              <input type="text" id="i-lastname" name="lastname" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field" data-req data-email>
+              <label for="i-email">Email <span class="req">*</span></label>
+              <input type="email" id="i-email" name="email" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="i-org">Organization</label>
+              <input type="text" id="i-org" name="org" autocomplete="organization">
+            </div>
+          </div>
+          <div class="field" data-req data-max="60">
+            <label for="i-interest">What would make the day worth the trip for you? <span class="req">*</span></label>
+            <p class="hint">A sentence is plenty. It helps us build the program.</p>
+            <textarea id="i-interest" name="interest" rows="3"></textarea>
+            <span class="count" data-for="i-interest"></span>
+          </div>
+        </fieldset>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary">Register My Interest</button>
+          <p id="interest-note">Preview only. Submitting shows a confirmation, and nothing is sent.</p>
+        </div>
+      </form>
+
+      <div class="done" id="interest-done" hidden tabindex="-1">
+        <h2>Thanks, You'd Be on the List</h2>
+        <p>
+          In the live version we'd have your details by now. In this preview, nothing was sent or
+          saved.
+        </p>
+        <div class="again"><button type="button" class="btn btn-ghost" id="interest-again">Back to the Form</button></div>
+      </div>
+      <p class="also">Want to lead a session instead? <a href="/proposals.html">Read the call for proposals</a>.</p>
+      <p class="also">Convened by the Learning Professionals Community (more than <span data-member-count>220</span> people who build how other people learn) and Jackrabbit Learning Experience.</p>
     </div>
   </section>
 
 </main>
 {% endblock %}
 {% block foot %}
+<script src="/assets/forms.js?v={{ build.v }}"></script>
 <script>
 /* Sector ring hover, same behaviour as the homepage. */
 (function () {
@@ -332,41 +379,22 @@ permalink: /conference/2027/
   fig.addEventListener('mouseleave', function () { show(null); });
 })();
 
-/* The question rows slide sideways as the section scrolls through the window.
-   Without JavaScript, or with reduced motion, they stay put and wrap. */
+/* Ticker: each row gets a hidden copy of itself so the loop is seamless, then drifts at its
+   own slow speed (about 22px a second). Without JavaScript, or with reduced motion, nothing moves. */
 (function () {
   var box = document.getElementById('run');
-  var track = document.getElementById('track');
-  if (!box || !track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var stage = track.firstElementChild;
+  if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var rows = Array.prototype.slice.call(box.querySelectorAll('.cf-row'));
-  var ticking = false;
-  document.documentElement.classList.add('js-run');
-  function measure() {
-    var head = document.querySelector('.masthead');
-    document.documentElement.style.setProperty('--stick', (head ? head.offsetHeight : 64) + 'px');
-    var travel = 0;
-    rows.forEach(function (row) { travel = Math.max(travel, row.scrollWidth - box.clientWidth); });
-    /* Scroll distance while pinned: about 0.7px of page scroll per pixel of slide. */
-    track.style.height = (stage.offsetHeight + travel * 0.7) + 'px';
-  }
-  function update() {
-    ticking = false;
-    var r = track.getBoundingClientRect();
-    var pinned = Math.max(1, r.height - stage.offsetHeight);
-    var stick = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stick')) || 64;
-    var p = Math.min(1, Math.max(0, (stick - r.top) / pinned));
-    rows.forEach(function (row) {
-      var t = Math.max(0, row.scrollWidth - box.clientWidth);
-      var x = row.dataset.dir === '1' ? -(1 - p) * t : -p * t;
-      row.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+  rows.forEach(function (row) {
+    Array.prototype.slice.call(row.children).forEach(function (q) {
+      var c = q.cloneNode(true); c.setAttribute('aria-hidden', 'true'); row.appendChild(c);
     });
-  }
-  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', ask, { passive: true });
-  window.addEventListener('resize', function () { measure(); ask(); });
-  measure();
-  update();
+  });
+  document.documentElement.classList.add('js-run');
+  var speeds = [22, 18, 20];
+  rows.forEach(function (row, i) {
+    row.style.animationDuration = (row.scrollWidth / 2 / speeds[i % speeds.length]).toFixed(1) + 's';
+  });
 })();
 </script>
 {% endblock %}

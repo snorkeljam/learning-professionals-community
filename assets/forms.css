@@ -1,0 +1,164 @@
+/* Shared form styles: the call for proposals form and the conference's Keep me posted form.
+   Moved out of proposals.njk on 6 Dec 2026 so both pages draw forms the same way. */
+[hidden] { display: none !important; }
+/* ---------- Forms ---------- */
+.form-sec { background: var(--surface-alt); border-top: 1px solid var(--line); }
+.lpc-form { max-width: var(--narrow); margin-top: 32px; display: grid; gap: 14px; }
+.lpc-form fieldset {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 26px 0 10px;
+  display: grid;
+  gap: 22px;
+}
+.lpc-form legend {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  padding: 0 14px 0 0;
+  background: var(--surface-alt);
+}
+.lpc-form legend .step {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--muted);
+  margin-right: 8px;
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > label, .qlabel { font-weight: 600; font-size: 15.5px; color: var(--ink); }
+.req { color: var(--clay); }
+.hint { font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+.lpc-form input[type=text],
+.lpc-form input[type=email],
+.lpc-form input[type=url],
+.lpc-form textarea {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 13px;
+  line-height: 1.55;
+}
+.lpc-form textarea { min-height: 128px; resize: vertical; }
+.lpc-form input:focus-visible,
+.lpc-form textarea:focus-visible,
+.lpc-form button:focus-visible,
+.chip input:focus-visible + span,
+.opt input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }
+.count {
+  font-family: var(--serif);
+  font-size: 13.5px;
+  color: var(--muted);
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+.count.over { color: var(--clay-deep); font-weight: 600; }
+.err { font-size: 14px; color: var(--clay-deep); }
+.invalid input, .invalid textarea { border-color: var(--clay); }
+.invalid .chips, .invalid .opts, .invalid .check {
+  outline: 1px dashed var(--clay);
+  outline-offset: 7px;
+  border-radius: 4px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span {
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 15px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.chip span:hover { border-color: var(--teal); }
+.chip input:checked + span {
+  background: var(--teal-wash);
+  border-color: var(--teal);
+  color: var(--teal-deep);
+  font-weight: 500;
+}
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt span {
+  display: grid;
+  gap: 2px;
+  height: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px 15px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.opt span b { font-weight: 600; font-size: 15.5px; }
+.opt span small { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.opt span:hover { border-color: var(--teal); }
+.opt input:checked + span {
+  border-color: var(--teal);
+  background: var(--teal-wash);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.check { display: flex; gap: 11px; align-items: flex-start; font-size: 15.5px; cursor: pointer; }
+.check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--teal); flex: none; }
+.submit-row {
+  display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.submit-row button { border: 0; cursor: pointer; font-family: var(--sans); }
+.submit-row p { font-size: 14.5px; color: var(--muted); max-width: 42ch; }
+.draft-note {
+  background: #FBF0E9;
+  border: 1px solid #E9CDBF;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  justify-content: space-between;
+}
+.draft-note button {
+  font-family: var(--sans); font-size: 14px; font-weight: 500;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--clay); border-radius: 999px;
+  padding: 7px 15px; cursor: pointer;
+}
+.draft-note button:hover { background: var(--teal-wash); }
+.done {
+  max-width: var(--narrow);
+  margin-top: 32px;
+  background: var(--surface);
+  border: 1px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+}
+.done h2 { font-size: 27px; margin-bottom: 10px; }
+.done p { color: var(--ink-soft); max-width: 56ch; }
+.done dl {
+  display: grid; grid-template-columns: max-content 1fr; gap: 7px 20px;
+  margin: 20px 0 0; font-size: 15px;
+  border-top: 1px solid var(--line); padding-top: 18px;
+}
+.done dt { color: var(--muted); }
+.done dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.done .again { margin-top: 20px; }
+/* ---------- Interest ---------- */
+.interest { background: var(--paper); border-top: 1px solid var(--line); }
+.interest .lede { max-width: 58ch; }
+.interest .lpc-form { max-width: 620px; }
+.interest fieldset { border-top: 0; padding-top: 6px; }
+@media (max-width: 760px) {
+  .row, .opts { grid-template-columns: 1fr; }
+  .done { padding: 22px 20px; }
+  .done dl { grid-template-columns: 1fr; }
+  .done dd { margin-bottom: 8px; }
+}
