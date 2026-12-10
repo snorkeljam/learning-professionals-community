@@ -30,6 +30,13 @@ SHEET = "1-EM01DJqlgs81bvGDj6v_wifJLb5t_oxkGlTabvmwRI"
 TAB = "Join gaps"
 ALIAS_TAB = "Aliases"
 
+# The member tab's sheetId, which is the gid in its URL. A tab keeps this through a
+# rename and a reorder, so it is the tab's real name. Identity comes from here;
+# MEMBER_HEADERS below is only the safety check on the columns. Finding the tab by
+# its headers alone meant that editing one header word hid the tab from all three
+# jobs at once, when what you actually want is to be told which header moved.
+MEMBER_SHEET_ID = 408674940
+
 # The member tab contract.
 #
 # Two Claude routines and this script all read the member tab by column letter, so a
@@ -231,22 +238,33 @@ def sheet_titles(svc):
     return [sh["properties"]["title"] for sh in meta["sheets"]]
 
 
-def find_member_tab(svc, titles):
-    """The member tab is whichever tab's first row is exactly MEMBER_HEADERS.
+def find_member_tab(svc):
+    """The member tab by gid, then its header row checked.
 
-    Returns the title, or None, which means the layout moved and nothing should be
-    written to it. See the contract note beside MEMBER_HEADERS.
+    Returns (title, problem). A title with problem None is safe to write to. A problem
+    is a sentence naming what is wrong, and means write nothing to it.
     """
-    if not titles:
-        return None
-    got = svc.spreadsheets().values().batchGet(
-        spreadsheetId=SHEET,
-        ranges=["'%s'!A1:M1" % t for t in titles]).execute().get("valueRanges", [])
-    for title, vr in zip(titles, got):
-        rows = vr.get("values", [])
-        if rows and [c.strip() for c in rows[0]] == MEMBER_HEADERS:
-            return title
-    return None
+    meta = svc.spreadsheets().get(spreadsheetId=SHEET, fields="sheets.properties").execute()
+    title = None
+    for sh in meta["sheets"]:
+        if sh["properties"]["sheetId"] == MEMBER_SHEET_ID:
+            title = sh["properties"]["title"]
+            break
+    if title is None:
+        return None, ("No tab with gid %d. The member tab was deleted, or this is the "
+                      "wrong spreadsheet." % MEMBER_SHEET_ID)
+    rows = svc.spreadsheets().values().get(
+        spreadsheetId=SHEET, range="'%s'!A1:M1" % title).execute().get("values", [])
+    head = [c.strip() for c in rows[0]] if rows else []
+    if head == MEMBER_HEADERS:
+        return title, None
+    diffs = []
+    for i in range(max(len(head), len(MEMBER_HEADERS))):
+        want = MEMBER_HEADERS[i] if i < len(MEMBER_HEADERS) else "(nothing)"
+        got = head[i] if i < len(head) else "(nothing)"
+        if want != got:
+            diffs.append("%s: expected %r, found %r" % (chr(65 + i), want, got))
+    return title, "Header row of %r has changed. %s" % (title, "; ".join(diffs))
 
 
 def read_aliases(svc, titles):
@@ -338,7 +356,7 @@ def main():
 
     svc = sheets()
     titles = sheet_titles(svc)
-    member_tab = find_member_tab(svc, titles)
+    member_tab, member_problem = find_member_tab(svc)
     aliases = read_aliases(svc, titles)
 
     gaps, new_subs, joined, claimed, sub_by_id = [], [], [], set(), {}
@@ -369,9 +387,10 @@ def main():
 
     # ---------- the member tab ----------
     append_rows, departed, first_free = [], [], 0
-    if member_tab is None:
-        print("MEMBER TAB: header row does not match the contract. "
-              "Skipping the roster write-back and reporting it instead.")
+    if member_problem:
+        print("MEMBER TAB PROBLEM: %s" % member_problem)
+        print("Skipping the roster write-back and reporting it instead.")
+        member_tab = None
     else:
         append_rows, departed, first_free = plan_roster_sync(svc, member_tab, roster, sub_by_id)
         print("MEMBER TAB %r: %d rows to add at row %d, %d rows with no live Slack account."
@@ -391,10 +410,10 @@ def main():
                 "https://app.hubspot.com/contacts/4852423/record/0-1/%s" % s["id"]]
 
     rate = (100 * len(joined) // max(1, len(joined) + len(gaps)))
-    if member_tab is None:
-        roster_line = ["Member tab: NOT UPDATED. Its header row has changed, so the job "
-                       "refused to write into columns it cannot trust. Put the headers "
-                       "back, or update MEMBER_HEADERS in join_gap_report.py."]
+    if member_problem:
+        roster_line = ["Member tab: NOT UPDATED. " + member_problem +
+                       " The job refused to write into columns it cannot trust. Put that "
+                       "header back, or update MEMBER_HEADERS in join_gap_report.py."]
     else:
         roster_line = ["Member tab: %d in Slack, %d row%s added this run, %d row%s with no "
                        "live Slack account. New rows have a blank Status and are not "
@@ -470,9 +489,9 @@ def main():
         lines.append("Everyone on the list has been asked again.")
     if new_subs:
         lines.append("Too new to chase: " + ", ".join(s["name"] for s in new_subs))
-    if member_tab is None:
-        lines.append(":warning: The member tab's headers have changed, so the roster was "
-                     "NOT updated. Nothing was written to it.")
+    if member_problem:
+        lines.append(":warning: " + member_problem + " The roster was NOT updated and "
+                     "nothing was written to that tab.")
     elif append_rows:
         lines.append("Added %d new member%s to the tracker, with a blank Status until you "
                      "say whether you know them: %s"
