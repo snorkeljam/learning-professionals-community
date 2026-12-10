@@ -289,6 +289,10 @@ def plan_roster_sync(svc, tab, roster, sub_by_id):
     """
     vals = svc.spreadsheets().values().get(
         spreadsheetId=SHEET, range="'%s'!A2:C3000" % tab).execute().get("values", [])
+    # values().get drops trailing empty rows, so the first free row is exactly this.
+    # Worked out here rather than left to values().append, so the dry run can show it
+    # and a stray value far down the sheet cannot push new rows into the wrong place.
+    first_free = len(vals) + 2
     have = {r[2].strip() for r in vals if len(r) > 2 and r[2].strip()}
     live = {p["id"] for p in roster}
     departed = [(r[0].strip() if r and r[0] else "(no name)", r[2].strip()) for r in vals
@@ -306,7 +310,7 @@ def plan_roster_sync(svc, tab, roster, sub_by_id):
             "yes" if sub else "", "", "", "", "", note, "",
             sub["submitted"].strftime("%Y-%m-%d") if sub else "", today,
         ])
-    return rows, departed
+    return rows, departed, first_free
 
 
 def read_asked(svc):
@@ -364,14 +368,14 @@ def main():
         print("MAYBE", s["name"], "<->", person_name(p), p["id"], "|", why)
 
     # ---------- the member tab ----------
-    append_rows, departed = [], []
+    append_rows, departed, first_free = [], [], 0
     if member_tab is None:
         print("MEMBER TAB: header row does not match the contract. "
               "Skipping the roster write-back and reporting it instead.")
     else:
-        append_rows, departed = plan_roster_sync(svc, member_tab, roster, sub_by_id)
-        print("MEMBER TAB %r: %d rows to add, %d rows with no live Slack account."
-              % (member_tab, len(append_rows), len(departed)))
+        append_rows, departed, first_free = plan_roster_sync(svc, member_tab, roster, sub_by_id)
+        print("MEMBER TAB %r: %d rows to add at row %d, %d rows with no live Slack account."
+              % (member_tab, len(append_rows), first_free, len(departed)))
         for r in append_rows:
             print("  ADD", r[2], r[0], r[1])
         for name, uid in departed:
@@ -436,16 +440,16 @@ def main():
 
     if DRY:
         print("Dry run. Nothing written, nothing sent. "
-              "%d rows for the Join gaps tab, %d rows for the member tab."
-              % (len(values), len(append_rows)))
+              "%d rows for the Join gaps tab, %d rows for the member tab starting at row %d."
+              % (len(values), len(append_rows), first_free))
         return
 
     if member_tab and append_rows:
-        svc.spreadsheets().values().append(
-            spreadsheetId=SHEET, range="'%s'!A:M" % member_tab,
-            valueInputOption="USER_ENTERED", insertDataOption="INSERT_ROWS",
+        target = "'%s'!A%d" % (member_tab, first_free)
+        svc.spreadsheets().values().update(
+            spreadsheetId=SHEET, range=target, valueInputOption="USER_ENTERED",
             body={"values": append_rows}).execute()
-        print("Appended %d rows to %r." % (len(append_rows), member_tab))
+        print("Wrote %d rows to %s." % (len(append_rows), target))
 
     if pairs:
         ensure_alias_tab(svc, titles)
