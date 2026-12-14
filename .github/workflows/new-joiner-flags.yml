@@ -1,0 +1,40 @@
+name: New joiner flags
+
+# Who just joined the community, and does anything about them need a look. Reads the
+# role and organisation off the HubSpot join form, DMs James from the LPC Member Sync
+# bot when there is anyone new, and appends to the "New joiners" tab of the tracker.
+# Gates nobody: the Slack invitation still goes out the instant the form is submitted.
+# Script: scripts/new_joiner_flags.py
+#
+# Hourly from 7am to 11pm Eastern in winter. Quiet runs send nothing, and a person is
+# reported exactly once however often this runs, so the only cost of running it often
+# is a few seconds of Actions time on a public repo.
+
+on:
+  schedule:
+    - cron: '23 0-4,12-23 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print the DM, write nothing, send nothing'
+        type: boolean
+        default: false
+
+concurrency:
+  group: new-joiner-flags
+  cancel-in-progress: false
+
+jobs:
+  flag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet google-auth google-api-python-client
+      - name: Look at the new joiners
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          LPC_EXCLUDE_EMAILS: ${{ secrets.LPC_EXCLUDE_EMAILS }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: python3 scripts/new_joiner_flags.py
